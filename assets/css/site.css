@@ -8456,3 +8456,28 @@ h6 {
   justify-content: flex-end;
   align-items: center;
 }
+
+/* Static-site runtime parity: Webflow navbar behavior at tablet/mobile breakpoints. */
+@media (min-width: 992px) {
+  .nav_mobile-menu-button { display: none !important; }
+}
+@media (max-width: 991px) {
+  .nav_mobile-menu-button { display: flex; cursor: pointer; }
+  .nav_menu {
+    display: none;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--_colors---background-color--bg-primary);
+  }
+  .nav_menu.is-open { display: flex; }
+  .nav_menu-list { width: 100%; flex-direction: column; align-items: stretch; }
+  .nav_menu-list-item, .nav_dropdown-menu { width: 100%; }
+  .nav_dropdown-menu .mega-nav_dropdown-list { display: none; position: static; width: 100%; }
+  .nav_dropdown-menu.is-open .mega-nav_dropdown-list { display: block; }
+}
+@media (max-width: 767px) {
+  .nav_menu.is-open { max-height: calc(100dvh - 5rem); overflow-y: auto; }
+}
