@@ -1,1 +1,1 @@
-document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));});
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.nav_dropdown-menu').forEach(d=>{const t=d.querySelector('.nav_link');if(t)t.addEventListener('click',e=>{if(innerWidth<768){e.preventDefault();d.classList.toggle('is-open')}})});document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));});
