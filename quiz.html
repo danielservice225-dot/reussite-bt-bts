@@ -98,22 +98,18 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
 /* Standardize icon-box SVGs: 24px vector icons with a consistent 2px stroke. */
 .icon-box svg,.icon svg,.subject-icon svg,.db-panel-icon svg,.db-kpi-symbol svg,.db-subject-icon svg,.db-badge-icon svg,.result-icon svg,.partner-mark>span:first-child svg{width:24px!important;height:24px!important;stroke-width:2!important}
 </style>
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body id="top">
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="index.html" class="brand-lockup" aria-label="Réussite BT-BTS, accueil"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <rect width="40" height="40" rx="10" fill="#1D5BFF"/>
-  <path d="M20 9L8 15.5L20 22L32 15.5L20 9Z" fill="white"/>
-  <path d="M12.5 19.5V26.5C12.5 28.5 15.8 30.5 20 30.5C24.2 30.5 27.5 28.5 27.5 26.5V19.5L20 23.5L12.5 19.5Z" fill="white" fill-opacity="0.9"/>
-  <circle cx="31" cy="24" r="3" fill="#FACC15"/>
-</svg><span class="brand-name">Réussite <b>BT-BTS</b></span></a>
+      <a href="index.html" class="brand-lockup" aria-label="Réussite BT-BTS, accueil"><i data-lucide="book-open" class="w-6 h-6" aria-hidden="true"></i><span class="brand-name">Réussite <b>BT-BTS</b></span></a>
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a><a href="matieres.html">Matières</a><a href="quiz.html" aria-current="page">Quiz</a><a href="progression.html">Progression</a><a href="enseignant.html">Espace enseignant</a>
       </nav>
-      <a class="gold-btn header-cta" href="#zone-quiz">Lancer un quiz <span aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+      <a class="gold-btn header-cta" href="#zone-quiz">Lancer un quiz <span aria-hidden="true"><i data-lucide="arrow-right" class="inline-icon w-5 h-5" aria-hidden="true"></i></span></a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-nav">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
       </button>
     </div>
     <nav class="mobile-nav wrap" id="mobile-nav" aria-label="Navigation mobile">
@@ -127,11 +123,11 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
           <span class="hero-eyebrow">ENTRAÎNEMENT BT &amp; BTS · 5 MATIÈRES</span>
           <h1 id="hero-title">Réussissez vos examens, un quiz à la fois</h1>
           <p>Testez vos connaissances, comprenez vos erreurs et consolidez vos acquis grâce à des questions corrigées et expliquées, conçues pour vos révisions BT et BTS.</p>
-          <a class="gold-btn" href="#zone-quiz">Commencer un quiz <span aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+          <a class="gold-btn" href="#zone-quiz">Commencer un quiz <span aria-hidden="true"><i data-lucide="arrow-right" class="inline-icon w-5 h-5" aria-hidden="true"></i></span></a>
         </div>
         <div class="hero-photo">
           <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Étudiants réunis pour travailler et réviser ensemble" fetchpriority="high">
-          <div class="hero-note"><span aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><div><strong>Apprendre en pratiquant</strong><span>Une correction après chaque réponse</span></div></div>
+          <div class="hero-note"><span aria-hidden="true"><i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i></span><div><strong>Apprendre en pratiquant</strong><span>Une correction après chaque réponse</span></div></div>
         </div>
       </div>
     </section>
@@ -153,10 +149,10 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
           <div class="quiz-content">
             <div id="quiz-stage">
               <div class="quiz-empty" id="quiz-intro">
-                <div class="result-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l4 4v14H4V3h4Z"/><path d="M8 3v5h8V3M8 13h8M8 17h5"/></svg></div>
+                <div class="result-icon"><i data-lucide="file-text" class="w-6 h-6" aria-hidden="true"></i></div>
                 <h3 class="text-xl font-extrabold text-[#091E42]">Prêt à relever le défi ?</h3>
                 <p id="intro-description">Vous allez répondre à 5 questions de Mathématiques. Chaque réponse est suivie d'une correction pédagogique.</p>
-                <button class="gold-btn" type="button" id="start-quiz">Démarrer le quiz <span aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></button>
+                <button class="gold-btn" type="button" id="start-quiz">Démarrer le quiz <span aria-hidden="true"><i data-lucide="arrow-right" class="inline-icon w-5 h-5" aria-hidden="true"></i></span></button>
               </div>
               <div id="question-view" hidden>
                 <div class="quiz-meta"><span id="question-counter">Question 1 sur 5</span><span id="question-subject">Mathématiques</span></div>
@@ -164,13 +160,13 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
                 <div class="question-card"><h3 id="question-text"></h3><div class="answer-list" id="answer-list"></div>
                   <div class="feedback" id="feedback" role="status" aria-live="polite"><strong id="feedback-title"></strong><p id="feedback-explanation"></p></div>
                 </div>
-                <div class="quiz-actions"><button class="text-button" type="button" id="change-subject">Changer de matière</button><button class="gold-btn next-button" type="button" id="next-question">Question suivante <span aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></button></div>
+                <div class="quiz-actions"><button class="text-button" type="button" id="change-subject">Changer de matière</button><button class="gold-btn next-button" type="button" id="next-question">Question suivante <span aria-hidden="true"><i data-lucide="arrow-right" class="inline-icon w-5 h-5" aria-hidden="true"></i></span></button></div>
               </div>
               <div class="result-screen" id="result-screen" aria-live="polite">
-                <div class="result-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.4-4.6 2.4.9-5.2-3.8-3.7 5.2-.8L12 3Z"/></svg></div>
+                <div class="result-icon"><i data-lucide="award" class="w-6 h-6" aria-hidden="true"></i></div>
                 <h3 id="result-title">Série terminée !</h3><div class="result-score" id="result-score">0/20</div><p id="result-message"></p>
                 <div class="result-summary"><span class="result-pill" id="result-correct">0 bonne réponse</span><span class="result-pill" id="result-subject">Mathématiques</span></div>
-                <button class="gold-btn" type="button" id="restart-quiz">Recommencer le quiz <svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg></button>
+                <button class="gold-btn" type="button" id="restart-quiz">Recommencer le quiz <i data-lucide="book-open" class="inline-icon w-5 h-5" aria-hidden="true"></i></button>
               </div>
             </div>
           </div>
@@ -180,28 +176,23 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
     </section>
     <section class="section bg-[#F5F8FE]" id="faq">
       <div class="wrap faq-grid">
-        <div><p class="section-kicker">Besoin d'aide ?</p><h2 class="section-title">Questions fréquentes</h2><p class="section-lead">Tout ce qu'il faut savoir pour tirer le meilleur parti de vos séances de quiz.</p><a class="mt-6 inline-flex text-xs font-extrabold text-[#1D5BFF] no-underline" href="matieres.html">Découvrir les matières <span class="ml-2"><svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a></div>
+        <div><p class="section-kicker">Besoin d'aide ?</p><h2 class="section-title">Questions fréquentes</h2><p class="section-lead">Tout ce qu'il faut savoir pour tirer le meilleur parti de vos séances de quiz.</p><a class="mt-6 inline-flex text-xs font-extrabold text-[#1D5BFF] no-underline" href="matieres.html">Découvrir les matières <span class="ml-2"><i data-lucide="arrow-right" class="inline-icon w-5 h-5" aria-hidden="true"></i></span></a></div>
         <div class="faq-list">
-          <article class="faq-item open"><button class="faq-question" type="button" aria-expanded="true"><span>Comment fonctionne un quiz ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-answer"><div><p>Choisissez une matière, démarrez la série et sélectionnez une réponse parmi les quatre propositions. La correction et une explication s'affichent immédiatement. Passez ensuite à la question suivante.</p></div></div></article>
-          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Combien de questions contient chaque série ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-answer"><div><p>Chaque matière propose une série de 5 questions, soit 25 questions au total réparties entre Mathématiques, Économie-Droit, Culture générale, Informatique et Gestion.</p></div></div></article>
-          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Comment le score sur 20 est-il calculé ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-answer"><div><p>Chaque bonne réponse vaut 4 points. Avec 5 questions, le total est directement converti sur 20 : 3 bonnes réponses donnent 12/20, par exemple.</p></div></div></article>
-          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Mes résultats sont-ils sauvegardés ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-answer"><div><p>Oui. Chaque quiz terminé est enregistré dans le stockage local de ce navigateur avec la matière, le score et la date. Les résultats restent sur cet appareil.</p></div></div></article>
-          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Puis-je recommencer une série ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-answer"><div><p>Oui. À la fin de la série, utilisez « Recommencer le quiz » pour reprendre les cinq questions de la matière sélectionnée depuis le début.</p></div></div></article>
+          <article class="faq-item open"><button class="faq-question" type="button" aria-expanded="true"><span>Comment fonctionne un quiz ?</span><i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i></button><div class="faq-answer"><div><p>Choisissez une matière, démarrez la série et sélectionnez une réponse parmi les quatre propositions. La correction et une explication s'affichent immédiatement. Passez ensuite à la question suivante.</p></div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Combien de questions contient chaque série ?</span><i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i></button><div class="faq-answer"><div><p>Chaque matière propose une série de 5 questions, soit 25 questions au total réparties entre Mathématiques, Économie-Droit, Culture générale, Informatique et Gestion.</p></div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Comment le score sur 20 est-il calculé ?</span><i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i></button><div class="faq-answer"><div><p>Chaque bonne réponse vaut 4 points. Avec 5 questions, le total est directement converti sur 20 : 3 bonnes réponses donnent 12/20, par exemple.</p></div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Mes résultats sont-ils sauvegardés ?</span><i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i></button><div class="faq-answer"><div><p>Oui. Chaque quiz terminé est enregistré dans le stockage local de ce navigateur avec la matière, le score et la date. Les résultats restent sur cet appareil.</p></div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Puis-je recommencer une série ?</span><i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i></button><div class="faq-answer"><div><p>Oui. À la fin de la série, utilisez « Recommencer le quiz » pour reprendre les cinq questions de la matière sélectionnée depuis le début.</p></div></div></article>
         </div>
       </div>
     </section>
   </main>
   <footer class="footer">
     <div class="wrap">
-      <div class="footer-top"><div><a href="index.html" class="brand-lockup" aria-label="Réussite BT-BTS, accueil"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <rect width="40" height="40" rx="10" fill="#1D5BFF"/>
-  <path d="M20 9L8 15.5L20 22L32 15.5L20 9Z" fill="white"/>
-  <path d="M12.5 19.5V26.5C12.5 28.5 15.8 30.5 20 30.5C24.2 30.5 27.5 28.5 27.5 26.5V19.5L20 23.5L12.5 19.5Z" fill="white" fill-opacity="0.9"/>
-  <circle cx="31" cy="24" r="3" fill="#FACC15"/>
-</svg><span class="brand-name footer-name">Réussite <b>BT-BTS</b></span></a><p class="footer-desc">Une plateforme de révision pensée pour accompagner les élèves et étudiants vers la réussite aux examens BT et BTS.</p></div>
+      <div class="footer-top"><div><a href="index.html" class="brand-lockup" aria-label="Réussite BT-BTS, accueil"><i data-lucide="book-open" class="w-6 h-6" aria-hidden="true"></i><span class="brand-name footer-name">Réussite <b>BT-BTS</b></span></a><p class="footer-desc">Une plateforme de révision pensée pour accompagner les élèves et étudiants vers la réussite aux examens BT et BTS.</p></div>
         <nav class="footer-links" aria-label="Navigation de pied de page"><a href="index.html">Accueil</a><a href="matieres.html">Matières</a><a href="quiz.html" aria-current="page">Quiz</a><a href="progression.html">Progression</a><a href="enseignant.html">Espace enseignant</a><a href="#faq">Questions fréquentes</a></nav>
       </div>
-      <div class="footer-bottom"><span>© <span id="current-year"></span> Réussite BT-BTS. Tous droits réservés.</span><a href="#top" class="text-[#A9BCD8] no-underline hover:text-white">Retour en haut <svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></a></div>
+      <div class="footer-bottom"><span>© <span id="current-year"></span> Réussite BT-BTS. Tous droits réservés.</span><a href="#top" class="text-[#A9BCD8] no-underline hover:text-white">Retour en haut <i data-lucide="book-open" class="inline-icon w-5 h-5" aria-hidden="true"></i></a></div>
     </div>
   </footer>
   <script>
@@ -288,7 +279,7 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
       document.getElementById('feedback-title').textContent = isCorrect ? 'Bonne réponse !' : 'Pas tout à fait. Voici la bonne réponse.';
       document.getElementById('feedback-explanation').textContent = item[3];
       feedback.classList.add('visible');
-      nextButton.innerHTML = questionIndex === 4 ? 'Voir mon résultat' : 'Question suivante <svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>';
+      nextButton.innerHTML = questionIndex === 4 ? 'Voir mon résultat' : 'Question suivante <i data-lucide="arrow-right" class="inline-icon w-5 h-5" aria-hidden="true"></i>';
       nextButton.classList.add('visible');
       progressFill.style.width = ((questionIndex + 1) / 5 * 100) + '%';
       progressTrack.setAttribute('aria-valuenow', String(questionIndex + 1));
@@ -361,5 +352,6 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
     }));
     document.getElementById('current-year').textContent = new Date().getFullYear();
   </script>
+<script>if(window.lucide)lucide.createIcons();new MutationObserver(()=>{if(window.lucide)lucide.createIcons()}).observe(document.body,{childList:true,subtree:true});</script>
 </body>
 </html>
