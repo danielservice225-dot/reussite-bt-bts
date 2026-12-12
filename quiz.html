@@ -98,7 +98,7 @@
             </div>
           </div>
         </div>
-        <p class="mt-4 text-center text-[10px] leading-6 text-slate-500">Les résultats sont calculés dans votre navigateur pendant la session. Ils ne sont pas encore enregistrés dans un compte personnel.</p>
+        <p class="mt-4 text-center text-[10px] leading-6 text-slate-500">Chaque résultat est enregistré sur cet appareil dans le navigateur. Les données restent locales à ce navigateur et ne sont pas synchronisées entre appareils.</p>
       </div>
     </section>
     <section class="section bg-[#F5F8FE]" id="faq">
@@ -108,7 +108,7 @@
           <article class="faq-item open"><button class="faq-question" type="button" aria-expanded="true"><span>Comment fonctionne un quiz ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-answer"><div><p>Choisissez une matière, démarrez la série et sélectionnez une réponse parmi les quatre propositions. La correction et une explication s'affichent immédiatement. Passez ensuite à la question suivante.</p></div></div></article>
           <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Combien de questions contient chaque série ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-answer"><div><p>Chaque matière propose une série de 5 questions, soit 25 questions au total réparties entre Mathématiques, Économie-Droit, Culture générale, Informatique et Gestion.</p></div></div></article>
           <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Comment le score sur 20 est-il calculé ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-answer"><div><p>Chaque bonne réponse vaut 4 points. Avec 5 questions, le total est directement converti sur 20 : 3 bonnes réponses donnent 12/20, par exemple.</p></div></div></article>
-          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Mes résultats sont-ils sauvegardés ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-answer"><div><p>Pour le moment, les réponses et le score sont calculés localement dans la page et ne sont pas associés à un compte. Une sauvegarde durable nécessitera la connexion à une base de données et un espace utilisateur.</p></div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Mes résultats sont-ils sauvegardés ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-answer"><div><p>Oui. Chaque quiz terminé est enregistré dans le stockage local de ce navigateur avec la matière, le score et la date. Les résultats restent sur cet appareil.</p></div></div></article>
           <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Puis-je recommencer une série ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-answer"><div><p>Oui. À la fin de la série, utilisez « Recommencer le quiz » pour reprendre les cinq questions de la matière sélectionnée depuis le début.</p></div></div></article>
         </div>
       </div>
@@ -226,10 +226,32 @@
       }
     });
 
+    const RESULTS_KEY = 'reussite-bt-bts:quiz-results:v1';
+    function saveQuizResult(points) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(RESULTS_KEY) || '[]');
+        const results = Array.isArray(existing) ? existing : [];
+        results.push({
+          id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(16).slice(2),
+          subject: selectedSubject,
+          score: points,
+          correct: score,
+          total: 5,
+          passed: points >= 12,
+          date: new Date().toISOString()
+        });
+        localStorage.setItem(RESULTS_KEY, JSON.stringify(results));
+      } catch (error) {
+        console.error('Impossible de sauvegarder ce résultat dans le navigateur.', error);
+        document.getElementById('result-message').textContent += ' Attention : le navigateur n’a pas pu sauvegarder ce résultat.';
+      }
+    }
+
     function showResult() {
       questionView.hidden = true;
       resultScreen.classList.add('visible');
       const points = score * 4;
+      saveQuizResult(points);
       document.getElementById('result-score').textContent = points + '/20';
       document.getElementById('result-title').textContent = points >= 16 ? 'Excellent travail !' : points >= 12 ? 'Bonne progression !' : 'Continuez vos efforts !';
       document.getElementById('result-message').textContent = points >= 16 ? 'Vos réponses montrent une bonne maîtrise des notions de cette série. Continuez à vous entraîner pour consolider vos acquis.' : points >= 12 ? 'Vous avez de bonnes bases. Relisez les explications et reprenez les questions pour gagner en assurance.' : 'Chaque erreur est une occasion d’apprendre. Reprenez les explications puis recommencez la série pour progresser.';
