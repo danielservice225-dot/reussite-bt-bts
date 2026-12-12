@@ -67,6 +67,23 @@
       .partner-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
     }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
+  
+    /* Responsive tablet + mobile: stack the copy above the photograph. */
+    @media (max-width:1024px) {
+      .hero-section { display:flex; flex-direction:column; min-height:0 !important; }
+      .hero-blue-panel { order:1; width:100%; min-height:0 !important; padding:clamp(42px,6vw,64px) 0 !important; border-radius:0 0 38px 0; box-shadow:none; }
+      .hero-photo-panel { position:relative !important; inset:auto !important; order:2; width:100% !important; height:clamp(230px,34vw,340px); }
+      section .grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    }
+    @media (max-width:767px) {
+      .hero-blue-panel { padding:42px 0 48px !important; }
+      .hero-photo-panel { height:250px; }
+      .hero-title { font-size:clamp(2.1rem,9vw,3.25rem) !important; line-height:1.1 !important; overflow-wrap:anywhere; }
+      section .grid:not(.partner-grid) { grid-template-columns:1fr !important; }
+    }
+    button, .gold, .hero a, #mobileMenu a { min-height:44px; }
+    img { max-width:100%; }
+
   </style>
 </head>
 <body id="top" class="bg-white antialiased">
