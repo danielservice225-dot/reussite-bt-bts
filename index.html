@@ -115,6 +115,19 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
+
+/* Hero alignment: shared 1160px left edge with the site header. */
+.hero-blue-panel{padding-left:max(24px,calc((100vw - 1160px) / 2))!important}
+.hero-blue-panel>.container-wide{width:100%!important;max-width:1160px!important;margin-left:0!important;margin-right:0!important}
+.hero-panel{padding-left:max(24px,calc((100vw - 1160px) / 2))!important}
+.hero-panel>.wrap{width:100%!important;max-width:1160px!important;margin-left:0!important;margin-right:0!important}
+.hero-copy{padding-left:max(20px,calc((100vw - 1160px) / 2))!important}
+.hero h1{word-spacing:.04em}
+@media(max-width:1024px){
+ .hero-blue-panel,.hero-panel,.hero-copy{padding-left:20px!important;padding-right:20px!important}
+ .hero-blue-panel>.container-wide,.hero-panel>.wrap{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+}
+
 </style>
 </head>
 <body id="top" class="bg-white antialiased">
