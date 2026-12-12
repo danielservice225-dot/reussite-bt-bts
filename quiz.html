@@ -19,8 +19,69 @@
     .quiz-shell{margin-top:34px;border:1px solid #E4EAF4;border-radius:24px;background:#fff;box-shadow:0 24px 70px rgba(9,30,66,.08);overflow:hidden}.quiz-top{padding:26px 28px;background:linear-gradient(120deg,#F7FAFF,#EEF4FF);border-bottom:1px solid #E5ECF7}.subject-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.subject-tab{border:1px solid #DCE5F3;background:#fff;color:#52627B;border-radius:999px;padding:10px 15px;font-size:11px;font-weight:800;cursor:pointer;transition:.2s}.subject-tab:hover{border-color:#1D5BFF;color:#1D5BFF}.subject-tab[aria-pressed=true]{background:#1D5BFF;color:white;border-color:#1D5BFF;box-shadow:0 7px 16px rgba(29,91,255,.2)}.quiz-content{padding:30px}.quiz-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#64748B;font-size:11px;font-weight:700}.quiz-progress{height:8px;margin-top:13px;border-radius:99px;background:#E9EFF8;overflow:hidden}.quiz-progress>span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#1D5BFF,#38BDF8);transition:width .35s}.question-card{padding-top:28px}.question-card h3{font-size:clamp(18px,2.5vw,24px);line-height:1.5;font-weight:800;letter-spacing:-.025em;color:#091E42}.answer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:23px}.answer-option{display:flex;align-items:center;gap:13px;min-height:62px;padding:14px 16px;border:1px solid #E1E8F2;border-radius:14px;background:#fff;color:#334155;text-align:left;font-size:12px;font-weight:700;line-height:1.5;cursor:pointer;transition:border .2s,background .2s,transform .2s}.answer-option:hover:not(:disabled){border-color:#1D5BFF;background:#F7FAFF;transform:translateY(-1px)}.answer-letter{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:#EFF4FC;color:#1D5BFF;font-size:11px;font-weight:800}.answer-option.correct{border-color:#10B981;background:#ECFDF5;color:#065F46}.answer-option.correct .answer-letter{background:#10B981;color:white}.answer-option.incorrect{border-color:#F87171;background:#FFF1F2;color:#9F1239}.answer-option.incorrect .answer-letter{background:#E11D48;color:white}.answer-option:disabled{cursor:default}.feedback{display:none;margin-top:20px;padding:18px 20px;border:1px solid #BBF7D0;border-radius:15px;background:#F0FDF4}.feedback.visible{display:block;animation:fadeIn .25s ease}.feedback.wrong{border-color:#FECDD3;background:#FFF1F2}.feedback strong{display:block;color:#047857;font-size:12px;font-weight:800}.feedback.wrong strong{color:#BE123C}.feedback p{margin-top:7px;color:#475569;font-size:12px;line-height:1.8}.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}.text-button{border:0;background:transparent;color:#64748B;font-size:11px;font-weight:800;cursor:pointer;padding:12px 0}.text-button:hover{color:#1D5BFF}.next-button{display:none}.next-button.visible{display:inline-flex}.quiz-empty{text-align:center;padding:30px 8px 12px}.quiz-empty p{margin:10px auto 20px;max-width:450px;color:#64748B;font-size:12px;line-height:1.8}.result-screen{display:none;text-align:center;padding:25px 10px 14px}.result-screen.visible{display:block;animation:fadeIn .3s ease}.result-icon{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 18px;border-radius:24px;background:#EFF6FF;color:#1D5BFF}.result-score{margin-top:12px;color:#1D5BFF;font-size:clamp(42px,7vw,62px);font-weight:800;letter-spacing:-.06em}.result-screen h3{font-size:24px;font-weight:800;color:#091E42}.result-screen p{max-width:490px;margin:10px auto 22px;color:#64748B;font-size:12px;line-height:1.8}.result-summary{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:23px}.result-pill{border-radius:999px;background:#F1F5F9;padding:8px 13px;color:#475569;font-size:10px;font-weight:800}
     .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}.faq-list{display:grid;gap:11px}.faq-item{border:1px solid #E3EAF4;border-radius:15px;background:white;overflow:hidden}.faq-question{display:flex;width:100%;align-items:center;justify-content:space-between;gap:15px;padding:18px 20px;border:0;background:white;color:#091E42;text-align:left;font-size:12px;font-weight:800;cursor:pointer}.faq-question svg{flex:none;transition:transform .2s}.faq-question[aria-expanded=true] svg{transform:rotate(180deg)}.faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s}.faq-answer>div{overflow:hidden}.faq-answer p{padding:0 20px 18px;color:#64748B;font-size:11px;line-height:1.85}.faq-item.open .faq-answer{grid-template-rows:1fr}
     .footer{background:#061630;color:white;padding:48px 0 24px}.footer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}.footer-name{color:white}.footer-name b{color:#1D5BFF}.footer-desc{max-width:360px;margin-top:13px;color:#A9BCD8;font-size:11px;line-height:1.8}.footer-links{display:flex;flex-wrap:wrap;gap:12px 22px}.footer-links a{color:#C5D4EA;text-decoration:none;font-size:11px;font-weight:700}.footer-links a:hover{color:#FACC15}.footer-bottom{display:flex;justify-content:space-between;gap:14px;padding-top:20px;color:#8198B8;font-size:10px}
-    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@media(max-width:980px){.main-nav{gap:15px}.hero-grid{grid-template-columns:1fr 1fr}.hero-copy{padding-left:30px}.hero-photo{min-height:360px}.faq-grid{grid-template-columns:1fr;gap:24px}}@media(max-width:760px){.wrap{width:min(100% - 32px,620px)}.header-inner{height:70px}.main-nav,.header-cta{display:none}.menu-toggle{display:flex}.hero-grid{grid-template-columns:1fr}.hero-copy{padding:54px 24px 38px}.hero h1{font-size:clamp(35px,9vw,48px)}.hero-photo{min-height:280px;margin:0 0 18px 18px;border-radius:100px 0 0 100px;border-right:0;border-width:5px}.hero-note{right:12px;bottom:12px}.section{padding:62px 0}.quiz-top{padding:22px 18px}.quiz-content{padding:22px 18px}.answer-list{grid-template-columns:1fr}.quiz-actions{align-items:stretch;flex-direction:column-reverse}.quiz-actions .gold-btn{width:100%}.footer-top{flex-direction:column}.footer-bottom{flex-direction:column}.brand-name{font-size:17px}}@media(max-width:390px){.wrap{width:calc(100% - 26px)}.brand-lockup{gap:8px}.brand-lockup svg{width:35px;height:35px}.brand-name{font-size:15px}.subject-tabs{gap:7px}.subject-tab{padding:9px 11px;font-size:10px}.quiz-meta{font-size:10px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-  </style>
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  
+
+/* Responsive mobile Android: 360px–768px */
+html,body{max-width:100%;overflow-x:hidden}
+body{width:100%;min-width:0}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+img,video,svg{max-width:100%}
+table{display:block;width:100%;max-width:100%;overflow-x:auto}
+h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
+@media(max-width:768px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden}
+ .wrap,.container-wide{width:calc(100% - 32px)!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important}
+ main,section,header,footer{max-width:100%}
+ section .grid,.grid,.db-kpis,.db-main-grid,.db-side-stack,.faq-grid,.answer-list,.partner-grid,.stat-grid,.hero-stats{grid-template-columns:1fr!important}
+ .db-kpis{gap:12px!important}
+ .db-main-grid,.db-side-stack{gap:14px!important}
+ .db-heading{align-items:flex-start!important;flex-direction:column!important}
+ .db-kpi,.db-panel,.card,.subject-card,.benefit-card{min-width:0;max-width:100%}
+ .db-panel{padding:18px!important}
+ .db-kpi{padding:16px!important}
+ .db-panel-heading{flex-wrap:wrap}
+ .db-subject-top{flex-wrap:wrap}
+ .db-percent{margin-left:auto}
+ .db-progress-track{max-width:calc(100% - 45px)}
+ .hero-section,.hero{display:flex!important;flex-direction:column!important;min-height:0!important;height:auto!important;padding:0!important;overflow:hidden}
+ .hero-blue-panel,.hero-panel,.hero-copy{order:1!important;display:flex;flex-direction:column;align-items:flex-start;width:100%!important;min-width:0;min-height:0!important;padding:36px 20px!important;border-radius:0 0 28px 0!important;box-shadow:none!important}
+ .hero-blue-panel .container-wide,.hero-panel .wrap{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
+ .hero-title,.hero h1{max-width:100%!important;font-size:2rem!important;line-height:1.2!important;letter-spacing:-.035em!important;overflow-wrap:break-word!important;word-break:normal!important}
+ .hero-photo-panel,.hero-photo{order:2!important;position:relative!important;inset:auto!important;display:block!important;width:100%!important;min-width:0!important;height:220px!important;min-height:220px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden}
+ .hero-photo-panel img,.hero-photo img{display:block;width:100%!important;height:100%!important;max-width:100%!important;object-fit:cover!important;position:relative!important;inset:auto!important;border:0!important;border-radius:0!important}
+ .hero-photo:after{display:none!important}
+ .hero-stats{margin-top:1rem!important;padding:18px 16px!important;gap:14px!important}
+ .hero-stats>div,.stat-card,.stat-card:first-child{width:100%;border:0!important;border-top:1px solid rgba(148,163,184,.25)!important;padding:14px 0!important}
+ .hero-stats>div:first-child,.stat-card:first-child{border-top:0!important;padding-top:0!important}
+ .stat-grid{grid-template-columns:1fr!important}
+ .section-pad,.pad,.section{padding-top:52px!important;padding-bottom:52px!important}
+ .subject-card,.benefit-card,.card{padding:20px!important}
+ .hero .gold,.hero a,.gold,.gold-btn,.next-button,button:not(.menu-toggle):not(.subject-tab):not(.faq-question){width:100%;min-height:48px}
+ .text-button{width:100%;min-height:48px}
+ .menu-toggle,#menuButton{width:48px!important;min-width:48px!important;height:48px!important;min-height:48px!important;flex:none}
+ .mobile-menu,.mobile-nav,.mobile.open,#mobileMenu{position:absolute!important;top:100%;left:0;right:0;width:100%;z-index:60!important;max-height:calc(100vh - 70px);overflow-y:auto;background:#fff}
+ .mobile-menu.open,.mobile-nav.open,.mobile.open,#mobileMenu.open{display:flex!important;flex-direction:column}
+ .mobile-nav.open{display:grid!important}
+ .site-header,header{position:sticky;top:0;z-index:50}
+ .header-inner{height:68px!important;gap:10px!important}
+ .brand-name{font-size:clamp(14px,4vw,17px)!important;white-space:normal}
+ .subject-tabs{display:flex;flex-wrap:wrap;gap:7px}
+ .subject-tab{width:auto!important;min-height:42px;padding:9px 11px!important}
+ .quiz-top,.quiz-content{padding:18px!important}
+ .quiz-meta{flex-wrap:wrap}
+ .quiz-actions{align-items:stretch;flex-direction:column-reverse}
+ .answer-option{width:100%;min-height:56px}
+ .faq-question{width:100%;min-height:52px}
+ .footer-top,.footer-bottom{flex-direction:column;align-items:flex-start}
+ .footer-links{width:100%;gap:12px 16px}
+ .partner-grid{grid-template-columns:1fr!important}
+ .mt-[-2rem],.sm\:-mt-10,.-mt-8,.-mt-10{margin-top:1rem!important}
+ .overflow-x-auto{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+</style>
 </head>
 <body id="top">
   <header class="site-header">
@@ -34,7 +95,7 @@
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a><a href="matieres.html">Matières</a><a href="quiz.html" aria-current="page">Quiz</a><a href="progression.html">Progression</a><a href="enseignant.html">Espace enseignant</a>
       </nav>
-      <a class="gold-btn header-cta" href="#zone-quiz">Lancer un quiz <span aria-hidden="true">→</span></a>
+      <a class="gold-btn header-cta" href="#zone-quiz">Lancer un quiz <span aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-nav">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -50,7 +111,7 @@
           <span class="hero-eyebrow">ENTRAÎNEMENT BT &amp; BTS · 5 MATIÈRES</span>
           <h1 id="hero-title">Réussissez vos examens, un quiz à la fois</h1>
           <p>Testez vos connaissances, comprenez vos erreurs et consolidez vos acquis grâce à des questions corrigées et expliquées, conçues pour vos révisions BT et BTS.</p>
-          <a class="gold-btn" href="#zone-quiz">Commencer un quiz <span aria-hidden="true">→</span></a>
+          <a class="gold-btn" href="#zone-quiz">Commencer un quiz <span aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
         </div>
         <div class="hero-photo">
           <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Étudiants réunis pour travailler et réviser ensemble" fetchpriority="high">
@@ -79,7 +140,7 @@
                 <div class="result-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l4 4v14H4V3h4Z"/><path d="M8 3v5h8V3M8 13h8M8 17h5"/></svg></div>
                 <h3 class="text-xl font-extrabold text-[#091E42]">Prêt à relever le défi ?</h3>
                 <p id="intro-description">Vous allez répondre à 5 questions de Mathématiques. Chaque réponse est suivie d'une correction pédagogique.</p>
-                <button class="gold-btn" type="button" id="start-quiz">Démarrer le quiz <span aria-hidden="true">→</span></button>
+                <button class="gold-btn" type="button" id="start-quiz">Démarrer le quiz <span aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></button>
               </div>
               <div id="question-view" hidden>
                 <div class="quiz-meta"><span id="question-counter">Question 1 sur 5</span><span id="question-subject">Mathématiques</span></div>
@@ -87,7 +148,7 @@
                 <div class="question-card"><h3 id="question-text"></h3><div class="answer-list" id="answer-list"></div>
                   <div class="feedback" id="feedback" role="status" aria-live="polite"><strong id="feedback-title"></strong><p id="feedback-explanation"></p></div>
                 </div>
-                <div class="quiz-actions"><button class="text-button" type="button" id="change-subject">← Changer de matière</button><button class="gold-btn next-button" type="button" id="next-question">Question suivante <span aria-hidden="true">→</span></button></div>
+                <div class="quiz-actions"><button class="text-button" type="button" id="change-subject">Changer de matière</button><button class="gold-btn next-button" type="button" id="next-question">Question suivante <span aria-hidden="true"><svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></button></div>
               </div>
               <div class="result-screen" id="result-screen" aria-live="polite">
                 <div class="result-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.4-4.6 2.4.9-5.2-3.8-3.7 5.2-.8L12 3Z"/></svg></div>
@@ -103,7 +164,7 @@
     </section>
     <section class="section bg-[#F5F8FE]" id="faq">
       <div class="wrap faq-grid">
-        <div><p class="section-kicker">Besoin d'aide ?</p><h2 class="section-title">Questions fréquentes</h2><p class="section-lead">Tout ce qu'il faut savoir pour tirer le meilleur parti de vos séances de quiz.</p><a class="mt-6 inline-flex text-xs font-extrabold text-[#1D5BFF] no-underline" href="matieres.html">Découvrir les matières <span class="ml-2">→</span></a></div>
+        <div><p class="section-kicker">Besoin d'aide ?</p><h2 class="section-title">Questions fréquentes</h2><p class="section-lead">Tout ce qu'il faut savoir pour tirer le meilleur parti de vos séances de quiz.</p><a class="mt-6 inline-flex text-xs font-extrabold text-[#1D5BFF] no-underline" href="matieres.html">Découvrir les matières <span class="ml-2"><svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a></div>
         <div class="faq-list">
           <article class="faq-item open"><button class="faq-question" type="button" aria-expanded="true"><span>Comment fonctionne un quiz ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-answer"><div><p>Choisissez une matière, démarrez la série et sélectionnez une réponse parmi les quatre propositions. La correction et une explication s'affichent immédiatement. Passez ensuite à la question suivante.</p></div></div></article>
           <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Combien de questions contient chaque série ?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-answer"><div><p>Chaque matière propose une série de 5 questions, soit 25 questions au total réparties entre Mathématiques, Économie-Droit, Culture générale, Informatique et Gestion.</p></div></div></article>
@@ -124,7 +185,7 @@
 </svg><span class="brand-name footer-name">Réussite <b>BT-BTS</b></span></a><p class="footer-desc">Une plateforme de révision pensée pour accompagner les élèves et étudiants vers la réussite aux examens BT et BTS.</p></div>
         <nav class="footer-links" aria-label="Navigation de pied de page"><a href="index.html">Accueil</a><a href="matieres.html">Matières</a><a href="quiz.html" aria-current="page">Quiz</a><a href="progression.html">Progression</a><a href="enseignant.html">Espace enseignant</a><a href="#faq">Questions fréquentes</a></nav>
       </div>
-      <div class="footer-bottom"><span>© <span id="current-year"></span> Réussite BT-BTS. Tous droits réservés.</span><a href="#top" class="text-[#A9BCD8] no-underline hover:text-white">Retour en haut ↑</a></div>
+      <div class="footer-bottom"><span>© <span id="current-year"></span> Réussite BT-BTS. Tous droits réservés.</span><a href="#top" class="text-[#A9BCD8] no-underline hover:text-white">Retour en haut <svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></a></div>
     </div>
   </footer>
   <script>
@@ -211,7 +272,7 @@
       document.getElementById('feedback-title').textContent = isCorrect ? 'Bonne réponse !' : 'Pas tout à fait. Voici la bonne réponse.';
       document.getElementById('feedback-explanation').textContent = item[3];
       feedback.classList.add('visible');
-      nextButton.textContent = questionIndex === 4 ? 'Voir mon résultat' : 'Question suivante →';
+      nextButton.textContent = questionIndex === 4 ? 'Voir mon résultat' : 'Question suivante <svg class="inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>';
       nextButton.classList.add('visible');
       progressFill.style.width = ((questionIndex + 1) / 5 * 100) + '%';
       progressTrack.setAttribute('aria-valuenow', String(questionIndex + 1));
