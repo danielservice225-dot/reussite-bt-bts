@@ -8,10 +8,11 @@
   },
   "dependencies": {
     "@neon/functions": "^0.8.0",
-    "pg": "^8.16.3"
+    "pg": "^8.16.3",
+    "@neondatabase/serverless": "^1.0.2"
   },
   "scripts": {
-    "check": "node --check functions/reussiteapi/index.js && node --check assets/js/database.js && node --check api-config.js"
+    "check": "node --check functions/reussiteapi/index.js && node --check assets/js/database.js && node --check api-config.js && node --check assets/js/auth.js && node --check 'functions/api/[[path]].js'"
   },
   "devDependencies": {
     "esbuild": "^0.25.0"
