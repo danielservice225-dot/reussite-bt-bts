@@ -245,7 +245,11 @@ export async function onRequest({ request, env }) {
         'SELECT id, nom_complet, email, mot_de_passe_hash, filiere, niveau, role, created_at FROM utilisateurs WHERE email = ? LIMIT 1'
       ).bind(email).first();
       if (!user || !await verifyPassword(password, user.mot_de_passe_hash)) return json({ error: 'E-mail ou mot de passe incorrect.' }, 401);
-      if (String(user.mot_de_passe_hash || '').startsWith('pbkdf2
+      if (String(user.mot_de_passe_hash || '').startsWith('pbkdf2$')) {
+        const upgradedHash = await passwordHash(password);
+        await env.DB.prepare('UPDATE utilisateurs SET mot_de_passe_hash = ? WHERE id = ?').bind(upgradedHash, user.id).run();
+      }
+      const created = await createSession(user.id, env);
       return json({ ok: true, user: publicUser(user) }, 200, {
         'Set-Cookie': [setCookie(created.token, secure), csrfCookie(created.csrf, secure)]
       });
