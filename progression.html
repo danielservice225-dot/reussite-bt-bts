@@ -267,15 +267,15 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
   <div class="db-main-grid">
    <article class="db-panel db-progress-panel">
     <div class="db-panel-heading"><div><p class="db-overline">VOTRE AVANCEMENT</p><h3>Progression par matière</h3><p class="db-panel-subtitle">Les chapitres validés et les points à travailler.</p></div><span class="db-panel-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 w-5 h-5" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span></div>
-    <div class="db-subject-list" id="live-subjects"></div><p class="db-disclaimer">Calculs établis à partir des quiz enregistrés localement dans ce navigateur. Un quiz compte comme réussi à partir de 12/20.</p>
+    <div class="db-subject-list" id="live-subjects"></div><p class="db-disclaimer">Calculs établis à partir des résultats synchronisés avec Cloudflare D1. Un quiz compte comme réussi à partir de 12/20.</p>
    </article>
    <div class="db-side-stack">
     <article class="db-panel">
      <div class="db-panel-heading"><div><p class="db-overline">VOS RÉSULTATS</p><h3>Derniers quiz réalisés</h3></div><span class="db-panel-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 w-5 h-5" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span></div>
-     <div class="db-quiz-list" id="live-history"></div><div class="mt-5 flex flex-wrap items-center justify-between gap-3"><a href="quiz.html" class="gold rounded-lg px-4 py-3 text-xs">Lancer mon premier quiz</a><button id="reset-stats" type="button" class="rounded-lg border border-white/20 px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10">Réinitialiser mes statistiques</button></div></article>
+     <div class="db-quiz-list" id="live-history"></div><div class="mt-5 flex flex-wrap items-center justify-between gap-3"><a href="quiz.html" class="gold rounded-lg px-4 py-3 text-xs">Lancer mon premier quiz</a><button id="reset-stats" type="button" class="rounded-lg border border-white/20 px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10">Actualiser mes statistiques</button></div></article>
     <article class="db-panel">
      <div class="db-panel-heading"><div><p class="db-overline">VOS OBJECTIFS</p><h3>Objectifs &amp; Badges débloqués</h3></div><span class="db-panel-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 w-5 h-5" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span></div>
-     <div class="db-badges" id="live-badges"></div><p class="db-disclaimer">Les badges se débloquent automatiquement selon les résultats conservés sur cet appareil.</p>
+     <div class="db-badges" id="live-badges"></div><p class="db-disclaimer">Les badges se débloquent automatiquement selon les résultats enregistrés dans votre compte.</p>
     </article>
    </div>
   </div>
@@ -333,11 +333,11 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
   ];
   $('live-badges').innerHTML=badges.map(b=>{const done=b.n>=b.goal,p=Math.min(100,Math.round(b.n/b.goal*100));return '<div class="db-badge-card"><span class="db-badge-icon badge-'+b.color+'">'+svg(b.path,b.color==='gold'?'#FCD34D':b.color==='violet'?'#C4B5FD':'#67E8F9')+'</span><div class="min-w-0 flex-1"><h4>'+b.name+'</h4><p>'+b.desc+'</p><div class="db-badge-track"><i style="width:'+p+'%"></i></div></div><strong>'+(done?'Débloqué':p+'%')+'</strong></div>'}).join('');
   const launch=document.querySelector('#live-history + div a');if(launch)launch.hidden=count>0;
-  $('reset-stats').disabled=count===0;
-  $('reset-stats').style.opacity=count===0?'.45':'1';
+  $('reset-stats').disabled=false;
+  $('reset-stats').style.opacity='1';
   
  }
- $('reset-stats').addEventListener('click',()=>{if(!confirm('Effacer tous les résultats de quiz enregistrés sur cet appareil ? Cette action est irréversible.'))return;localStorage.removeItem(KEY);render()});
+ $('reset-stats').addEventListener('click',async()=>{const button=$('reset-stats');button.disabled=true;button.textContent='Actualisation…';try{if(window.ReussiteDatabase)await window.ReussiteDatabase.sync();render()}finally{button.disabled=false;button.textContent='Actualiser mes statistiques'}});
  window.addEventListener('storage',e=>{if(e.key===KEY)render()});
  window.addEventListener('reussite:results-updated',render);
   
@@ -347,4 +347,5 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
 
 <script src="api-config.js"></script>
 <script src="assets/js/database.js"></script>
+  <script src="assets/js/session.js"></script>
 </body></html>
