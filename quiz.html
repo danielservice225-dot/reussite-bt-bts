@@ -235,10 +235,10 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
     <section class="section" id="zone-quiz">
       <div class="wrap">
         <p class="section-kicker">Votre entraînement</p><h2 class="section-title">Choisissez une matière et progressez</h2>
-        <p class="section-lead">Chaque série contient 5 questions à choix multiples. Répondez à votre rythme : la correction et l'explication apparaissent immédiatement après votre choix.</p>
+        <p class="section-lead">Les séries sont publiées par les enseignants. Le score et la correction sont calculés par le serveur à partir des questions enregistrées dans la base.</p>
         <div class="quiz-shell">
           <div class="quiz-top">
-            <div class="flex flex-wrap items-center justify-between gap-3"><div><p class="section-kicker">SÉRIES DISPONIBLES</p><h3 class="mt-2 text-lg font-extrabold text-[#091E42]">Quelle matière révisez-vous ?</h3></div><span class="rounded-full bg-white px-3 py-2 text-[10px] font-extrabold text-[#1D5BFF] shadow-sm">25 questions préparées</span></div>
+            <div class="flex flex-wrap items-center justify-between gap-3"><div><p class="section-kicker">SÉRIES DISPONIBLES</p><h3 class="mt-2 text-lg font-extrabold text-[#091E42]">Quelle matière révisez-vous ?</h3></div><span class="rounded-full bg-white px-3 py-2 text-[10px] font-extrabold text-[#1D5BFF] shadow-sm">Chargement des quiz D1…</span></div>
             <div class="subject-tabs" id="subject-tabs" role="group" aria-label="Choisir une matière">
               <button class="subject-tab" type="button" data-subject="Mathématiques" aria-pressed="true">Mathématiques</button>
               <button class="subject-tab" type="button" data-subject="Économie-Droit" aria-pressed="false">Économie-Droit</button>
@@ -272,7 +272,7 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
             </div>
           </div>
         </div>
-        <p class="mt-4 text-center text-[10px] leading-6 text-slate-500">Chaque quiz terminé est enregistré sur cet appareil puis synchronisé avec Cloudflare D1. Connectez-vous pour retrouver vos résultats sur vos autres appareils.</p>
+        <p class="mt-4 text-center text-[10px] leading-6 text-slate-500">Les résultats validés sont enregistrés dans votre compte Cloudflare D1. Connectez-vous pour retrouver votre progression sur vos autres appareils.</p>
       </div>
     </section>
     <section class="section bg-[#F5F8FE]" id="faq">
@@ -280,8 +280,8 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
         <div><p class="section-kicker">Besoin d'aide ?</p><h2 class="section-title">Questions fréquentes</h2><p class="section-lead">Tout ce qu'il faut savoir pour tirer le meilleur parti de vos séances de quiz.</p><a class="mt-6 inline-flex text-xs font-extrabold text-[#1D5BFF] no-underline" href="matieres.html">Découvrir les matières <span class="ml-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-icon w-5 h-5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div>
         <div class="faq-list">
           <article class="faq-item open"><button class="faq-question" type="button" aria-expanded="true"><span>Comment fonctionne un quiz ?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button><div class="faq-answer"><div><p>Choisissez une matière, démarrez la série et sélectionnez une réponse parmi les quatre propositions. La correction et une explication s'affichent immédiatement. Passez ensuite à la question suivante.</p></div></div></article>
-          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Combien de questions contient chaque série ?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button><div class="faq-answer"><div><p>Chaque matière propose une série de 5 questions, soit 25 questions au total réparties entre Mathématiques, Économie-Droit, Culture générale, Informatique et Gestion.</p></div></div></article>
-          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Comment le score sur 20 est-il calculé ?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button><div class="faq-answer"><div><p>Chaque bonne réponse vaut 4 points. Avec 5 questions, le total est directement converti sur 20 : 3 bonnes réponses donnent 12/20, par exemple.</p></div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Combien de questions contient chaque série ?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button><div class="faq-answer"><div><p>Le nombre de questions et les matières disponibles dépendent des séries réellement publiées par les enseignants.</p></div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Comment le score sur 20 est-il calculé ?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button><div class="faq-answer"><div><p>Le score sur 20 est calculé côté serveur selon les points attribués aux questions de la série.</p></div></div></article>
           <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Mes résultats sont-ils sauvegardés ?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button><div class="faq-answer"><div><p>Oui. Chaque quiz terminé est enregistré dans le stockage local de ce navigateur avec la matière, le score et la date. Les résultats restent sur cet appareil.</p></div></div></article>
           <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Puis-je recommencer une série ?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button><div class="faq-answer"><div><p>Oui. À la fin de la série, utilisez « Recommencer le quiz » pour reprendre les cinq questions de la matière sélectionnée depuis le début.</p></div></div></article>
         </div>
@@ -296,164 +296,7 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
       <div class="footer-bottom"><span>© <span id="current-year"></span> Réussite BT-BTS. Tous droits réservés.</span><a href="#top" class="text-[#A9BCD8] no-underline hover:text-white">Retour en haut <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-icon w-5 h-5" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></a></div>
     </div>
   </footer>
-  <script>
-    const questionBank = {"Mathématiques":[["Une fonction affine est définie par f(x)=3x−5. Quelle est son image en 4 ?",["7","12","−1","17"],0,"On remplace x par 4 : f(4)=3×4−5=12−5=7."],["La solution de 2x+6=18 est :",["x=5","x=6","x=12","x=9"],1,"On soustrait 6 des deux côtés : 2x=12, puis on divise par 2 : x=6."],["Un article coûte 25 000 F CFA. Son prix augmente de 8 %. Quel est le nouveau prix ?",["25 800 F","26 000 F","27 000 F","27 500 F"],2,"8 % de 25 000 = 2 000. Le nouveau prix est donc 27 000 F CFA."],["Quelle est la dérivée de f(x)=x²+4x−3 ?",["2x+4","x+4","2x−3","x²+4"],0,"La dérivée de x² est 2x, celle de 4x est 4 et celle d'une constante est 0."],["Dans un triangle rectangle, les côtés de l'angle droit mesurent 3 cm et 4 cm. L'hypoténuse mesure :",["5 cm","6 cm","7 cm","12 cm"],0,"D'après Pythagore : c²=3²+4²=9+16=25, donc c=5 cm."]],"Économie-Droit":[["Quel est l'objectif principal d'une entreprise marchande ?",["Distribuer des lois","Réaliser un bénéfice durable","Fixer les impôts","Émettre la monnaie"],1,"Une entreprise marchande produit ou vend des biens et services afin de satisfaire une demande et de dégager un résultat positif."],["Dans un contrat, le consentement des parties doit être :",["Libre et éclairé","Toujours oral","Donné par un tiers","Facultatif"],0,"Le consentement libre et éclairé est une condition essentielle de validité du contrat."],["Que désigne l'inflation ?",["Une baisse générale des prix","Une hausse générale et durable des prix","Une hausse du chômage uniquement","Une baisse de la production uniquement"],1,"L'inflation correspond à une augmentation générale et durable du niveau des prix, qui réduit le pouvoir d'achat si les revenus ne suivent pas."],["Quel document constate officiellement la création d'une société dans le cadre des formalités légales ?",["Un bon de commande","Les statuts uniquement","L'immatriculation au registre compétent","Un reçu de caisse"],2,"L'immatriculation au registre compétent donne à la société sa publicité légale et permet son identification officielle."],["Une hausse de la demande, toutes choses égales par ailleurs, tend généralement à :",["Faire baisser le prix","Faire augmenter le prix d'équilibre","Supprimer l'offre","Rendre le marché gratuit"],1,"Si l'offre ne change pas, une hausse de la demande exerce généralement une pression à la hausse sur le prix d'équilibre."]],"Culture générale":[["Quel est le rôle principal d'une introduction dans une dissertation ?",["Présenter le sujet et poser la problématique","Donner directement la conclusion","Multiplier les exemples sans lien","Répéter le titre"],0,"L'introduction amène le sujet, définit les termes utiles, formule la problématique et annonce la démarche."],["Quel comportement illustre le mieux l'esprit critique ?",["Accepter toute information publiée","Vérifier les sources et confronter les arguments","Partager immédiatement une rumeur","Éviter toute question"],1,"L'esprit critique consiste à examiner les preuves, identifier les biais et comparer plusieurs sources fiables."],["Laquelle de ces pratiques favorise une bonne cohésion sociale ?",["La discrimination","Le dialogue et le respect mutuel","La désinformation","L'exclusion systématique"],1,"Le dialogue, l'écoute et le respect des différences contribuent à prévenir les conflits et à renforcer le vivre-ensemble."],["Dans un texte argumentatif, un exemple sert principalement à :",["Remplacer la thèse","Illustrer ou étayer un argument","Changer de sujet","Allonger le texte sans raison"],1,"Un exemple concret rend un argument plus compréhensible et peut renforcer sa crédibilité."],["Quel est le meilleur réflexe face à une information virale non sourcée ?",["La relayer rapidement","La considérer comme vraie","Vérifier son origine et la recouper","La modifier pour la rendre crédible"],2,"Il faut retrouver la source initiale, vérifier la date et confronter l'information à des sources indépendantes."]],"Informatique":[["Quel composant exécute principalement les instructions d'un programme ?",["Le processeur (CPU)","Le clavier","L'écran","L'imprimante"],0,"Le CPU interprète et exécute les instructions des programmes et coordonne les opérations de calcul."],["Quelle est la fonction principale de la mémoire RAM ?",["Conserver définitivement les fichiers","Stocker temporairement les données utilisées","Remplacer le disque dur","Alimenter l'ordinateur"],1,"La RAM conserve temporairement les données et programmes en cours d'utilisation. Son contenu est volatile."],["En algorithmique, une boucle permet de :",["Répéter un bloc d'instructions","Supprimer le système","Créer automatiquement un réseau","Remplacer une variable"],0,"Une boucle répète des instructions tant qu'une condition est vraie ou pour un nombre déterminé d'itérations."],["Quelle adresse identifie un appareil sur un réseau IP ?",["Une adresse MAC uniquement","Une adresse IP","Un nom de fichier","Une extension .exe"],1,"L'adresse IP identifie une interface sur un réseau utilisant le protocole Internet et permet l'acheminement des paquets."],["À quoi sert principalement une clé primaire dans une base de données relationnelle ?",["À décorer une table","À identifier chaque enregistrement de manière unique","À compresser les images","À chiffrer automatiquement toutes les colonnes"],1,"Une clé primaire garantit l'identification unique de chaque ligne et ne doit pas être nulle."]],"Gestion":[["Quelle formule permet de calculer le chiffre d'affaires ?",["Charges + bénéfice","Prix de vente unitaire × quantités vendues","Actif − passif","Stock initial − achats"],1,"Le chiffre d'affaires correspond au total des ventes : prix unitaire multiplié par les quantités vendues, additionné sur les produits."],["Une charge fixe est une charge qui :",["Évolue toujours proportionnellement aux ventes","Reste globalement stable à court terme quel que soit le volume d'activité","N'existe qu'en fin d'année","Est toujours égale au bénéfice"],1,"À court terme, une charge fixe ne varie pas directement avec le niveau d'activité dans la limite de capacité considérée."],["Le bilan comptable présente :",["Les recettes et dépenses d'une seule journée","Le patrimoine de l'entreprise à une date donnée","Uniquement les ventes","Le planning du personnel"],1,"Le bilan décrit la situation patrimoniale à une date : l'actif représente les emplois et le passif les ressources."],["Si les ventes sont de 800 000 F CFA et les charges de 620 000 F CFA, le résultat est :",["180 000 F de bénéfice","1 420 000 F de bénéfice","620 000 F de perte","800 000 F de perte"],0,"Résultat = produits − charges = 800 000 − 620 000 = 180 000 F CFA. Il s'agit d'un bénéfice."],["Quel document permet de suivre les entrées et sorties d'argent prévues ?",["Le budget de trésorerie","Le registre des présences","Le catalogue produit","Le procès-verbal"],0,"Le budget de trésorerie prévoit les encaissements et décaissements afin d'anticiper les besoins de liquidités."]]};
-    const subjectTabs = document.querySelectorAll('.subject-tab');
-    const intro = document.getElementById('quiz-intro');
-    const questionView = document.getElementById('question-view');
-    const resultScreen = document.getElementById('result-screen');
-    const startButton = document.getElementById('start-quiz');
-    const nextButton = document.getElementById('next-question');
-    const answerList = document.getElementById('answer-list');
-    const feedback = document.getElementById('feedback');
-    const progressFill = document.getElementById('progress-fill');
-    const progressTrack = document.getElementById('progress-track');
-    let selectedSubject = 'Mathématiques';
-    let questionIndex = 0;
-    let score = 0;
-    let answered = false;
-
-    function chooseSubject(subject) {
-      if (!questionBank[subject]) return;
-      selectedSubject = subject;
-      subjectTabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.subject === subject)));
-      document.getElementById('intro-description').textContent = 'Vous allez répondre à 5 questions de ' + subject + '. Chaque réponse est suivie d\'une correction pédagogique.';
-      intro.hidden = false;
-      questionView.hidden = true;
-      resultScreen.classList.remove('visible');
-    }
-    subjectTabs.forEach(tab => tab.addEventListener('click', () => chooseSubject(tab.dataset.subject)));
-
-    function startQuiz() {
-      questionIndex = 0;
-      score = 0;
-      answered = false;
-      intro.hidden = true;
-      resultScreen.classList.remove('visible');
-      questionView.hidden = false;
-      renderQuestion();
-    }
-    startButton.addEventListener('click', startQuiz);
-    document.getElementById('change-subject').addEventListener('click', () => {
-      questionView.hidden = true;
-      intro.hidden = false;
-      feedback.classList.remove('visible');
-      nextButton.classList.remove('visible');
-    });
-
-    function renderQuestion() {
-      answered = false;
-      const item = questionBank[selectedSubject][questionIndex];
-      document.getElementById('question-counter').textContent = 'Question ' + (questionIndex + 1) + ' sur 5';
-      document.getElementById('question-subject').textContent = selectedSubject;
-      document.getElementById('question-text').textContent = item[0];
-      progressFill.style.width = ((questionIndex) / 5 * 100) + '%';
-      progressTrack.setAttribute('aria-valuenow', String(questionIndex));
-      answerList.innerHTML = '';
-      feedback.classList.remove('visible','wrong');
-      nextButton.classList.remove('visible');
-      item[1].forEach((answer, index) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'answer-option';
-        button.innerHTML = '<span class="answer-letter">' + String.fromCharCode(65 + index) + '</span><span></span>';
-        button.querySelector('span:last-child').textContent = answer;
-        button.addEventListener('click', () => selectAnswer(index));
-        answerList.appendChild(button);
-      });
-    }
-
-    function selectAnswer(choice) {
-      if (answered) return;
-      answered = true;
-      const item = questionBank[selectedSubject][questionIndex];
-      const correct = item[2];
-      const buttons = [...answerList.querySelectorAll('button')];
-      buttons.forEach((button, index) => {
-        button.disabled = true;
-        if (index === correct) button.classList.add('correct');
-        else if (index === choice) button.classList.add('incorrect');
-      });
-      const isCorrect = choice === correct;
-      if (isCorrect) score++;
-      feedback.classList.toggle('wrong', !isCorrect);
-      document.getElementById('feedback-title').textContent = isCorrect ? 'Bonne réponse !' : 'Pas tout à fait. Voici la bonne réponse.';
-      document.getElementById('feedback-explanation').textContent = item[3];
-      feedback.classList.add('visible');
-      nextButton.innerHTML = questionIndex === 4 ? 'Voir mon résultat' : 'Question suivante <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-icon w-5 h-5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
-      nextButton.classList.add('visible');
-      progressFill.style.width = ((questionIndex + 1) / 5 * 100) + '%';
-      progressTrack.setAttribute('aria-valuenow', String(questionIndex + 1));
-    }
-    nextButton.addEventListener('click', () => {
-      if (!answered) return;
-      if (questionIndex < 4) {
-        questionIndex++;
-        renderQuestion();
-      } else {
-        showResult();
-      }
-    });
-
-    const RESULTS_KEY = 'reussite-bt-bts:quiz-results:v1';
-    function saveQuizResult(points) {
-      try {
-        const existing = JSON.parse(localStorage.getItem(RESULTS_KEY) || '[]');
-        const results = Array.isArray(existing) ? existing : [];
-        results.push({
-          id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(16).slice(2),
-          subject: selectedSubject,
-          score: points,
-          correct: score,
-          total: 5,
-          passed: points >= 12,
-          date: new Date().toISOString()
-        });
-        localStorage.setItem(RESULTS_KEY, JSON.stringify(results));
-        if (window.ReussiteDatabase) window.ReussiteDatabase.sync();
-      } catch (error) {
-        console.error('Impossible de sauvegarder ce résultat dans le navigateur.', error);
-        document.getElementById('result-message').textContent += ' Attention : le navigateur n’a pas pu sauvegarder ce résultat.';
-      }
-    }
-
-    function showResult() {
-      questionView.hidden = true;
-      resultScreen.classList.add('visible');
-      const points = score * 4;
-      saveQuizResult(points);
-      document.getElementById('result-score').textContent = points + '/20';
-      document.getElementById('result-title').textContent = points >= 16 ? 'Excellent travail !' : points >= 12 ? 'Bonne progression !' : 'Continuez vos efforts !';
-      document.getElementById('result-message').textContent = points >= 16 ? 'Vos réponses montrent une bonne maîtrise des notions de cette série. Continuez à vous entraîner pour consolider vos acquis.' : points >= 12 ? 'Vous avez de bonnes bases. Relisez les explications et reprenez les questions pour gagner en assurance.' : 'Chaque erreur est une occasion d’apprendre. Reprenez les explications puis recommencez la série pour progresser.';
-      document.getElementById('result-correct').textContent = score + ' bonne' + (score > 1 ? 's' : '') + ' réponse' + (score > 1 ? 's' : '') + ' sur 5';
-      document.getElementById('result-subject').textContent = selectedSubject;
-      progressFill.style.width = '100%';
-      progressTrack.setAttribute('aria-valuenow','5');
-    }
-    document.getElementById('restart-quiz').addEventListener('click', startQuiz);
-
-    document.querySelectorAll('.faq-question').forEach(button => {
-      button.addEventListener('click', () => {
-        const item = button.closest('.faq-item');
-        const isOpen = item.classList.toggle('open');
-        button.setAttribute('aria-expanded', String(isOpen));
-      });
-    });
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileNav = document.getElementById('mobile-nav');
-    menuToggle.addEventListener('click', () => {
-      const open = menuToggle.getAttribute('aria-expanded') !== 'true';
-      menuToggle.setAttribute('aria-expanded', String(open));
-      mobileNav.classList.toggle('open', open);
-      menuToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-    });
-    mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      mobileNav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded','false');
-      menuToggle.setAttribute('aria-label','Ouvrir le menu');
-    }));
-    document.getElementById('current-year').textContent = new Date().getFullYear();
-  </script>
+  <script src="assets/js/quiz-engine.js" defer></script>
 
 
 <script src="api-config.js"></script>
