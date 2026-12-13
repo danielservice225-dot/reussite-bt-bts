@@ -201,6 +201,7 @@ export async function onRequest({ request, env }) {
       const name = String(body.nom_complet || '').trim();
       const email = String(body.email || '').trim().toLowerCase();
       const filiere = String(body.filiere || '').trim().slice(0, 100);
+      const niveau = ['BT','BTS'].includes(String(body.niveau || '').toUpperCase()) ? String(body.niveau).toUpperCase() : null;
       const password = String(body.password || '');
       if (name.length < 2 || name.length > 150) return json({ error: 'Indiquez votre nom complet.' }, 400);
       if (!validEmail(email)) return json({ error: 'Adresse e-mail invalide.' }, 400);
@@ -208,8 +209,8 @@ export async function onRequest({ request, env }) {
       if (!await rateLimit(env, request, 'register', email, 5)) return json({ error: 'Trop de tentatives de création de compte. Réessayez dans 15 minutes.' }, 429);
       const hash = await passwordHash(password);
       const result = await env.DB.prepare(
-        "INSERT INTO utilisateurs (nom_complet, email, mot_de_passe_hash, filiere, role) VALUES (?, ?, ?, ?, 'eleve') ON CONFLICT(email) DO NOTHING"
-      ).bind(name, email, hash, filiere || null).run();
+        "INSERT INTO utilisateurs (nom_complet, email, mot_de_passe_hash, filiere, niveau, role) VALUES (?, ?, ?, ?, ?, 'eleve') ON CONFLICT(email) DO NOTHING"
+      ).bind(name, email, hash, filiere || null, niveau).run();
       if (!result.success || result.meta.changes !== 1) return json({ error: 'Un compte utilise déjà cette adresse e-mail.' }, 409);
       const user = await env.DB.prepare(
         'SELECT id, nom_complet, email, filiere, niveau, role, created_at FROM utilisateurs WHERE email = ?'
