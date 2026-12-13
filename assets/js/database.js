@@ -213,7 +213,8 @@
       setStatus('Mode local actif · vos résultats restent sauvegardés sur cet appareil.', 'pending');
       return;
     }
-    syncResults();
+    // Quiz results are now submitted directly to the authenticated D1 API.
+    // Do not promote legacy browser-only scores into the authoritative student history.
     loadCourses();
   });
 })();
