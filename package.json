@@ -9,5 +9,8 @@
   "dependencies": {
     "@neon/functions": "^0.8.0",
     "pg": "^8.16.3"
+  },
+  "scripts": {
+    "check": "node --check functions/reussiteapi/index.js && node --check assets/js/database.js && node --check api-config.js"
   }
 }
