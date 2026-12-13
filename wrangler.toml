@@ -1,0 +1,9 @@
+name = "reussite-bt-bts"
+compatibility_date = "2026-12-13"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "reussite-bt-bts-db"
+database_id = "c1b6b9a7-3bfb-44be-810f-6bf4c8a4da8c"
+migrations_dir = "migrations"
