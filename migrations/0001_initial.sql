@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS utilisateurs (
   email TEXT NOT NULL COLLATE NOCASE UNIQUE,
   mot_de_passe_hash TEXT NOT NULL,
   filiere TEXT,
+  niveau TEXT,
   role TEXT NOT NULL DEFAULT 'eleve' CHECK (role IN ('eleve','enseignant','admin')),
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
