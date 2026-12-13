@@ -38,7 +38,7 @@
       ['live-kpis','live-subjects','live-history','live-badges'].forEach(id=>{if($(id))$(id).removeAttribute('aria-busy')});
     }
   }
-  $('reset-stats')?.addEventListener('click',load);
+  document.addEventListener('click',event=>{if(event.target.closest('#reset-stats')){event.preventDefault();event.stopImmediatePropagation();load();}},true);
   window.addEventListener('focus',load);
   load();
 })();
