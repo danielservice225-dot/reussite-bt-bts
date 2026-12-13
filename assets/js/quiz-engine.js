@@ -74,6 +74,7 @@
       const requested = Number(new URLSearchParams(location.search).get('matiere_id'));
       const initial = state.subjects.find(x => x.id === requested) || state.subjects[0];
       await selectSubject(initial.id);
+      await restoreDraft();
     } catch (error) { notice(error.message, 'error'); $('start-quiz').disabled = true; }
   }
   function currentValue() {
@@ -96,13 +97,16 @@
     if (q.type === 'texte_libre' || q.type === 'numerique') {
       const input=document.createElement('input'); input.id='answer-value'; input.type=q.type==='numerique'?'number':'text';
       input.className='w-full rounded-xl border border-slate-200 p-4'; input.placeholder=q.type==='numerique'?'Saisissez une valeur numérique':'Saisissez votre réponse';
-      input.setAttribute('aria-label','Votre réponse'); $('answer-list').appendChild(input);
+      input.setAttribute('aria-label','Votre réponse'); input.value=state.answers.get(q.id) ?? ''; $('answer-list').appendChild(input);
     } else {
       (q.reponses || []).forEach((answer,index) => {
         const label=document.createElement('label'); label.className='answer-option'; label.style.display='flex'; label.style.alignItems='center'; label.style.gap='12px';
         const input=document.createElement('input'); input.type=q.type==='qcm_multiple'?'checkbox':'radio'; input.name='answer'; input.value=answer.id;
         const text=document.createElement('span'); text.textContent=answer.texte;
         label.append(input,text); $('answer-list').appendChild(label);
+        const saved=state.answers.get(q.id);
+        if(q.type==='qcm_multiple' && Array.isArray(saved) && saved.includes(answer.id)){input.checked=true;}
+        if(q.type!=='qcm_multiple' && Number(saved)===Number(answer.id)){label.dataset.selected='true';label.dataset.answerId=String(answer.id);input.checked=true;}
         if(q.type!=='qcm_multiple') label.addEventListener('click',event=>{
           event.preventDefault(); [...$('answer-list').querySelectorAll('label')].forEach(x=>x.dataset.selected='false');
           label.dataset.selected='true'; label.dataset.answerId=String(answer.id);
@@ -114,13 +118,15 @@
     $('next-question').classList.add('visible');
   }
   async function start() {
+    const auth=await api('/auth/me');
+    if(!auth.user){notice('Connectez-vous pour démarrer un quiz et enregistrer votre résultat dans votre compte.','error');let link=$('quiz-login-link');if(!link){link=document.createElement('a');link.id='quiz-login-link';link.href='auth.html#connexion';link.textContent='Se connecter';link.className='mt-3 inline-flex rounded-xl bg-brand px-4 py-3 font-bold text-white';$('quiz-intro').appendChild(link);}return;}
     const select=$('quiz-select'), id=Number(select?.value);
     if(!id) return;
     try {
       const data=await api('/quizzes/'+id);
       state.quiz=data.quiz; state.questions=data.questions||[]; state.index=0; state.answers=new Map(); state.startedAt=Date.now(); state.attempt=uuid();
       if(!state.questions.length) throw new Error('Ce quiz ne contient pas encore de questions.');
-      sessionStorage.setItem('reussite-quiz-draft',JSON.stringify({quizId:id,answers:[]}));
+      sessionStorage.setItem('reussite-quiz-draft',JSON.stringify({quizId:id,index:0,answers:[],startedAt:state.startedAt,attempt:state.attempt}));
       $('quiz-intro').hidden=true; $('result-screen').classList.remove('visible'); $('question-view').hidden=false; renderQuestion();
     } catch(error) { notice(error.message,'error'); }
   }
@@ -131,7 +137,7 @@
       $('feedback-title').textContent='Réponse requise'; $('feedback-explanation').textContent='Choisissez ou saisissez une réponse avant de continuer.'; $('feedback').classList.add('visible','wrong'); return;
     }
     state.answers.set(q.id,value);
-    sessionStorage.setItem('reussite-quiz-draft',JSON.stringify({quizId:state.quiz.id,index:state.index,answers:[...state.answers.entries()]}));
+    sessionStorage.setItem('reussite-quiz-draft',JSON.stringify({quizId:state.quiz.id,index:state.index,answers:[...state.answers.entries()],startedAt:state.startedAt,attempt:state.attempt}));
     if(state.index < state.questions.length-1) { state.index++; renderQuestion(); return; }
     state.busy=true; $('next-question').disabled=true; $('next-question').textContent='Enregistrement…';
     try {
@@ -160,6 +166,19 @@
       $('feedback-title').textContent='Enregistrement impossible'; $('feedback-explanation').textContent=error.message; $('feedback').classList.add('visible','wrong');
       $('next-question').disabled=false; $('next-question').textContent='Réessayer la soumission';
     } finally { state.busy=false; }
+  }
+  async function restoreDraft() {
+    try {
+      const draft=JSON.parse(sessionStorage.getItem('reussite-quiz-draft')||'null');
+      if(!draft||!Number.isInteger(Number(draft.quizId)))return;
+      const auth=await api('/auth/me');if(!auth.user)return;
+      const data=await api('/quizzes/'+Number(draft.quizId));
+      if(!data.questions?.length)return;
+      state.quiz=data.quiz;state.questions=data.questions;state.index=Math.min(Math.max(0,Number(draft.index)||0),state.questions.length-1);
+      state.answers=new Map(Array.isArray(draft.answers)?draft.answers:[]);state.startedAt=Number(draft.startedAt)||Date.now();state.attempt=draft.attempt||uuid();
+      $('quiz-intro').hidden=true;$('question-view').hidden=false;$('result-screen').classList.remove('visible');renderQuestion();
+      notice('Votre tentative en cours a été restaurée depuis cette session.');
+    } catch { sessionStorage.removeItem('reussite-quiz-draft'); }
   }
   $('start-quiz').addEventListener('click',start);
   $('next-question').addEventListener('click',next);
