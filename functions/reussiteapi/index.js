@@ -49,7 +49,7 @@ export default {
     const origin = request.headers.get('origin') || '';
 
     if (request.method === 'OPTIONS') {
-      return json({}, 204, origin);
+      return json({}, 200, origin);
     }
 
     try {
