@@ -84,7 +84,7 @@ async function currentSession(request, env) {
   return session && Number.isInteger(Number(session.sub)) ? { id: Number(session.sub) } : null;
 }
 
-function deviceHash(request) {
+async function deviceHash(request) {
   const key = request.headers.get('X-Device-Key') || '';
   if (!uuidPattern.test(key)) return null;
   const digest = await crypto.subtle.digest('SHA-256', enc.encode(key));
