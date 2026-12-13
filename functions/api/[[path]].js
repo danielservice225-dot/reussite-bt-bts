@@ -413,6 +413,21 @@ export async function onRequest({ request, env }) {
     }
 
     const teacherQuizMatch = path.match(/^\/api\/teacher\/quizzes\/(\d+)$/);
+    if (request.method === 'GET' && teacherQuizMatch) {
+      const user = await currentUser(request, env);
+      if (!teacherRole(user)) return json({ error: 'Accès enseignant requis.' }, 403);
+      const quizId = Number(teacherQuizMatch[1]);
+      const quiz = await env.DB.prepare('SELECT id,auteur_id,titre,description,matiere_id,duree_secondes,niveau,publie FROM quiz WHERE id=?').bind(quizId).first();
+      if (!quiz) return json({ error: 'Quiz introuvable.' }, 404);
+      if (user.role !== 'admin' && quiz.auteur_id !== null && Number(quiz.auteur_id) !== user.id) return json({ error: 'Consultation non autorisée.' }, 403);
+      const questions = await env.DB.prepare('SELECT id,enonce,explication,ordre,type,points,reponse_attendue,tolerance FROM questions WHERE quiz_id=? ORDER BY ordre,id').bind(quizId).all();
+      const full = [];
+      for (const q of questions.results || []) {
+        const answers = await env.DB.prepare('SELECT texte,est_correcte,ordre FROM reponses WHERE question_id=? ORDER BY ordre,id').bind(q.id).all();
+        full.push({ ...q, reponses: answers.results || [] });
+      }
+      return json({ quiz, questions: full });
+    }
     if (teacherQuizMatch && ['PUT','DELETE'].includes(request.method)) {
       const user = await currentUser(request, env);
       if (!teacherRole(user)) return json({ error: 'Accès enseignant requis.' }, 403);
@@ -429,8 +444,34 @@ export async function onRequest({ request, env }) {
       const title = String(body.titre || '').trim();
       const subjectId = Number(body.matiere_id);
       if (title.length < 3 || title.length > 180 || !Number.isInteger(subjectId)) return json({ error: 'Informations du quiz invalides.' }, 400);
+      const replaceQuestions = Array.isArray(body.questions);
+      const questionList = replaceQuestions ? body.questions : [];
+      const allowedTypes = new Set(['qcm_simple','qcm_multiple','vrai_faux','texte_libre','numerique']);
+      if (replaceQuestions && (!questionList.length || questionList.length > 100)) return json({ error: 'La liste de questions est invalide.' }, 400);
+      for (const item of questionList) {
+        const type = String(item?.type || 'qcm_simple');
+        if (!item || String(item.enonce || '').trim().length < 3 || !allowedTypes.has(type)) return json({ error: 'Une question possède un énoncé ou un type invalide.' }, 400);
+        if (['qcm_simple','qcm_multiple','vrai_faux'].includes(type)) {
+          const answers = Array.isArray(item.reponses) ? item.reponses : [];
+          const correct = answers.filter(a => a && a.est_correcte === true).length;
+          if (answers.length < 2 || answers.some(a => !String(a?.texte || '').trim()) || correct < 1 || (type !== 'qcm_multiple' && correct !== 1)) return json({ error: 'Les réponses d’un QCM sont invalides.' }, 400);
+        }
+        if (['texte_libre','numerique'].includes(type) && item.reponse_attendue == null) return json({ error: 'Une réponse attendue est obligatoire.' }, 400);
+      }
       await env.DB.prepare('UPDATE quiz SET titre=?,description=?,matiere_id=?,duree_secondes=?,niveau=?,publie=?,updated_at=CURRENT_TIMESTAMP WHERE id=?')
         .bind(title,String(body.description||'').slice(0,2000),subjectId,Math.max(0,Math.min(86400,Number(body.duree_secondes)||0)),String(body.niveau||'BT-BTS'),body.publie===true?1:0,id).run();
+      if (replaceQuestions) {
+        const statements = [env.DB.prepare('DELETE FROM questions WHERE quiz_id=?').bind(id)];
+        for (const [index,item] of questionList.entries()) {
+          statements.push(env.DB.prepare('INSERT INTO questions (quiz_id,enonce,explication,ordre,type,points,reponse_attendue,tolerance) VALUES (?,?,?,?,?,?,?,?)')
+            .bind(id,String(item.enonce).slice(0,2000),String(item.explication||'').slice(0,2000),index,String(item.type||'qcm_simple'),Math.max(0.1,Number(item.points)||1),item.reponse_attendue==null?null:String(item.reponse_attendue),Math.max(0,Number(item.tolerance)||0)));
+          for (const [order,answer] of (Array.isArray(item.reponses)?item.reponses:[]).entries()) {
+            statements.push(env.DB.prepare('INSERT INTO reponses (question_id,texte,est_correcte,ordre) SELECT id,?,?,? FROM questions WHERE quiz_id=? AND ordre=?')
+              .bind(String(answer.texte).slice(0,1000),answer.est_correcte===true?1:0,order,id,index));
+          }
+        }
+        await env.DB.batch(statements);
+      }
       return json({ ok: true });
     }
 
