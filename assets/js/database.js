@@ -3,7 +3,7 @@
 
   const RESULTS_KEY = 'reussite-bt-bts:quiz-results:v1';
   const DEVICE_KEY = 'reussite-bt-bts:device-key:v1';
-  const API_BASE = String(window.REUSSITE_API_BASE || '').replace(/\/+$/, '');
+  const API_BASE = String(window.REUSSITE_API_BASE || '/api').replace(/\/+$/, '');
   const SUBJECTS = ['Mathématiques', 'Économie-Droit', 'Culture générale', 'Informatique', 'Gestion'];
 
   function readLocalResults() {
