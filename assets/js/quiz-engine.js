@@ -175,7 +175,7 @@
       const data=await api('/quizzes/'+Number(draft.quizId));
       if(!data.questions?.length)return;
       state.quiz=data.quiz;state.questions=data.questions;state.index=Math.min(Math.max(0,Number(draft.index)||0),state.questions.length-1);
-      state.answers=new Map(Array.isArray(draft.answers)?draft.answers:[]);state.startedAt=Number(draft.startedAt)||Date.now();state.attempt=draft.attempt||uuid();
+      state.answers=new Map(Array.isArray(draft.answers)?draft.answers.map(([key,value])=>[Number(key),value]):[]);state.startedAt=Number(draft.startedAt)||Date.now();state.attempt=draft.attempt||uuid();
       $('quiz-intro').hidden=true;$('question-view').hidden=false;$('result-screen').classList.remove('visible');renderQuestion();
       notice('Votre tentative en cours a été restaurée depuis cette session.');
     } catch { sessionStorage.removeItem('reussite-quiz-draft'); }
