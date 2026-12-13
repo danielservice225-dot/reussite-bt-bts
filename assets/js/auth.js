@@ -64,6 +64,7 @@
         nom_complet: $('fullName').value,
         email: $('registerEmail').value,
         filiere: $('filiere').value,
+        niveau: $('niveau').value,
         password: $('registerPassword').value
       });
       location.href = 'progression.html';
