@@ -30,7 +30,21 @@ async function passwordHash(password) {
 }
 async function verifyPassword(password, stored) {
   const value = String(stored || '');
-  if (value.startsWith('$argon2id
+  if (value.startsWith('$argon2id$')) {
+    try { return await argon2Verify({ password, hash: value }); } catch { return false; }
+  }
+  // Compatibility path for accounts created before the Argon2id migration.
+  const [algorithm, rounds, saltText, hashText] = value.split('$');
+  const count = Number(rounds);
+  if (algorithm !== 'pbkdf2' || !Number.isInteger(count) || count < 100000 || count > 1000000 || !saltText || !hashText) return false;
+  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: unb64(saltText), iterations: count, hash: 'SHA-256' }, key, 256);
+  const actual = new Uint8Array(bits), expected = unb64(hashText);
+  if (actual.length !== expected.length) return false;
+  let diff = 0;
+  for (let i = 0; i < actual.length; i++) diff |= actual[i] ^ expected[i];
+  return diff === 0;
+}
 async function sign(payload, secret) {
   const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const body = b64(enc.encode(JSON.stringify(payload)));
