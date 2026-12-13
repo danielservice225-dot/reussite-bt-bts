@@ -370,7 +370,7 @@ export async function onRequest({ request, env }) {
     if (request.method === 'GET' && path === '/api/teacher/results') {
       const user = await currentUser(request, env);
       if (!teacherRole(user)) return json({ error: 'Accès enseignant requis.' }, 403);
-      const rows = await env.DB.prepare('SELECT r.id,u.nom_complet,u.email,q.titre AS quiz,m.nom AS matiere,r.score,r.date_passage FROM resultats r JOIN utilisateurs u ON u.id=r.utilisateur_id JOIN quiz q ON q.id=r.quiz_id JOIN matieres m ON m.id=q.matiere_id ORDER BY r.date_passage DESC LIMIT 500').all();
+      const rows = await env.DB.prepare('SELECT r.id,u.nom_complet,u.email,q.titre AS quiz,m.nom AS matiere,r.score,r.date_passage FROM resultats r JOIN utilisateurs u ON u.id=r.utilisateur_id JOIN quiz q ON q.id=r.quiz_id JOIN matieres m ON m.id=q.matiere_id WHERE (?=1 OR q.auteur_id=?) ORDER BY r.date_passage DESC LIMIT 500').bind(user.role==='admin'?1:0,user.id).all();
       return json({ resultats: rows.results || [] });
     }
 
@@ -437,7 +437,7 @@ export async function onRequest({ request, env }) {
     if (request.method === 'GET' && path === '/api/teacher/quizzes') {
       const user=await currentUser(request,env);
       if(!teacherRole(user))return json({error:'Accès enseignant requis.'},403);
-      const rows=await env.DB.prepare('SELECT q.id,q.titre,q.description,q.matiere_id,q.duree_secondes,q.publie,m.nom AS matiere FROM quiz q JOIN matieres m ON m.id=q.matiere_id ORDER BY q.created_at DESC LIMIT 200').all();
+      const rows=await env.DB.prepare('SELECT q.id,q.titre,q.description,q.matiere_id,q.duree_secondes,q.publie,m.nom AS matiere FROM quiz q JOIN matieres m ON m.id=q.matiere_id WHERE (?=1 OR q.auteur_id=?) ORDER BY q.created_at DESC LIMIT 200').bind(user.role==='admin'?1:0,user.id).all();
       return json({quizzes:rows.results||[]});
     }
     if (request.method === 'POST' && path === '/api/teacher/quizzes') {
@@ -446,10 +446,21 @@ export async function onRequest({ request, env }) {
       if(!await csrfValid(request,user.session))return json({error:'Jeton CSRF invalide.'},403);
       const body=await readJson(request);
       const title=String(body.titre||'').trim(), subjectId=Number(body.matiere_id);
-      if(title.length<3||title.length>180||!Number.isInteger(subjectId))return json({error:'Informations du quiz invalides.'},400);
+      const questionList=Array.isArray(body.questions)?body.questions:[];
+      const allowedTypes=new Set(['qcm_simple','qcm_multiple','vrai_faux','texte_libre','numerique']);
+      if(title.length<3||title.length>180||!Number.isInteger(subjectId)||questionList.length<1||questionList.length>100)return json({error:'Informations du quiz ou liste de questions invalides.'},400);
+      for(const item of questionList){
+        if(!item||String(item.enonce||'').trim().length<3||!allowedTypes.has(String(item.type||'qcm_simple')))return json({error:'Une question possède un énoncé ou un type invalide.'},400);
+        if(['qcm_simple','vrai_faux','qcm_multiple'].includes(item.type)){
+          const answers=Array.isArray(item.reponses)?item.reponses:[];
+          const correct=answers.filter(a=>a&&a.est_correcte===true).length;
+          if(answers.length<2||correct<1||(item.type!=='qcm_multiple'&&correct!==1))return json({error:'Chaque QCM doit proposer au moins deux réponses et un nombre de bonnes réponses cohérent.'},400);
+        }
+        if(['texte_libre','numerique'].includes(item.type)&&item.reponse_attendue==null)return json({error:'Une réponse attendue est obligatoire pour les questions ouvertes.'},400);
+      }
       const created=await env.DB.prepare('INSERT INTO quiz (matiere_id,titre,description,duree_secondes,publie,auteur_id,niveau,updated_at) VALUES (?,?,?,?,?,?,?,CURRENT_TIMESTAMP)').bind(subjectId,title,String(body.description||'').slice(0,2000),Math.max(0,Math.min(86400,Number(body.duree_secondes)||0)),body.publie===true?1:0,user.id,String(body.niveau||'BT-BTS')).run();
       const quizId=Number(created.meta.last_row_id);
-      for(const [index,item] of (Array.isArray(body.questions)?body.questions:[]).entries()){
+      for(const [index,item] of questionList.entries()){
         const q=await env.DB.prepare('INSERT INTO questions (quiz_id,enonce,explication,ordre,type,points,reponse_attendue,tolerance) VALUES (?,?,?,?,?,?,?,?)').bind(quizId,String(item.enonce||'').slice(0,2000),String(item.explication||'').slice(0,2000),index,String(item.type||'qcm_simple'),Math.max(0.1,Number(item.points)||1),item.reponse_attendue==null?null:String(item.reponse_attendue),Math.max(0,Number(item.tolerance)||0)).run();
         const questionId=Number(q.meta.last_row_id);
         for(const [order,answer] of (Array.isArray(item.reponses)?item.reponses:[]).entries()) await env.DB.prepare('INSERT INTO reponses (question_id,texte,est_correcte,ordre) VALUES (?,?,?,?)').bind(questionId,String(answer.texte||'').slice(0,1000),answer.est_correcte===true?1:0,order).run();
