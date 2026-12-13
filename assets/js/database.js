@@ -51,6 +51,48 @@
     return normalized;
   }
 
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
+  }
+
+  function safeFileUrl(value) {
+    try {
+      const url = new URL(value, window.location.href);
+      return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function renderDatabaseCourses(courses) {
+    if (!courses.length || !/matieres\.html$|enseignant\.html$/.test(window.location.pathname)) return;
+    const main = document.querySelector('main');
+    if (!main || document.getElementById('neon-courses-section')) return;
+    const section = document.createElement('section');
+    section.id = 'neon-courses-section';
+    section.className = 'pad bg-white';
+    const cards = courses.map(course => {
+      const title = escapeHtml(course.titre);
+      const subject = escapeHtml(course.matiere);
+      const level = escapeHtml(course.niveau);
+      const description = escapeHtml(course.description || 'Ressource pédagogique publiée par un enseignant.');
+      const fileUrl = safeFileUrl(course.fichier_url);
+      return '<article style="border:1px solid #e2e8f0;border-radius:16px;padding:20px;background:#fff;box-shadow:0 8px 24px rgba(9,30,66,.05)">' +
+        '<p style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1d5bff">' + subject + ' · ' + level + '</p>' +
+        '<h3 style="margin-top:10px;font-size:18px;font-weight:800;color:#091e42">' + title + '</h3>' +
+        '<p style="margin-top:8px;font-size:13px;line-height:1.7;color:#64748b">' + description + '</p>' +
+        (fileUrl ? '<a href="' + escapeHtml(fileUrl) + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:16px;color:#1d5bff;font-weight:800;font-size:13px">Ouvrir le support pédagogique ↗</a>' : '') +
+        '</article>';
+    }).join('');
+    section.innerHTML = '<div class="wrap" style="width:min(1160px,calc(100% - 32px));margin-inline:auto">' +
+      '<p style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1d5bff">Ressources connectées à Neon</p>' +
+      '<h2 style="margin-top:10px;font-size:clamp(24px,3vw,34px);font-weight:800;color:#091e42">Cours publiés par les enseignants</h2>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px">' + cards + '</div></div>';
+    main.appendChild(section);
+  }
+
   function setStatus(message, state) {
     let node = document.getElementById('reussite-db-status');
     if (!node) {
@@ -142,6 +184,7 @@
       const data = await request('/courses');
       const courses = Array.isArray(data.courses) ? data.courses : [];
       window.dispatchEvent(new CustomEvent('reussite:courses-loaded', { detail: { courses } }));
+      renderDatabaseCourses(courses);
       return courses;
     } catch (error) {
       console.warn('Chargement des cours depuis Neon impossible :', error);
