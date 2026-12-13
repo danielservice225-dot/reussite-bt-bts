@@ -409,6 +409,7 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
           date: new Date().toISOString()
         });
         localStorage.setItem(RESULTS_KEY, JSON.stringify(results));
+        if (window.ReussiteDatabase) window.ReussiteDatabase.sync();
       } catch (error) {
         console.error('Impossible de sauvegarder ce résultat dans le navigateur.', error);
         document.getElementById('result-message').textContent += ' Attention : le navigateur n’a pas pu sauvegarder ce résultat.';
@@ -453,5 +454,8 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
     document.getElementById('current-year').textContent = new Date().getFullYear();
   </script>
 
+
+<script src="api-config.js"></script>
+<script src="assets/js/database.js"></script>
 </body>
 </html>
