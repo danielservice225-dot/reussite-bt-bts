@@ -1,0 +1,16 @@
+{
+  "name": "reussite-bt-bts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  },
+  "scripts": {
+    "check": "node --check assets/js/database.js && node --check api-config.js && node --check assets/js/auth.js && node --check 'functions/api/[[path]].js'"
+  },
+  "devDependencies": {}
+}
