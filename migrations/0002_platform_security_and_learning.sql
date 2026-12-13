@@ -1,8 +1,6 @@
 -- RÉUSSITE BT-BTS — extension fonctionnelle non destructive
 -- Les tables et données historiques sont conservées. À appliquer une seule fois via Wrangler.
 
-ALTER TABLE utilisateurs ADD COLUMN niveau TEXT;
-
 ALTER TABLE matieres ADD COLUMN filiere TEXT;
 ALTER TABLE matieres ADD COLUMN niveau TEXT;
 ALTER TABLE matieres ADD COLUMN icone_svg TEXT;
