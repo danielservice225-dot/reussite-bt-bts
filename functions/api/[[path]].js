@@ -4,6 +4,8 @@ const COOKIE = 'reussite_session';
 const SESSION_SECONDS = 60 * 60 * 24 * 7;
 const ITERATIONS = 210000;
 const enc = new TextEncoder();
+const subjects = new Set(['Mathématiques', 'Économie-Droit', 'Culture générale', 'Informatique', 'Gestion']);
+const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function response(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -41,8 +43,7 @@ async function verifyPassword(password, stored) {
 async function sign(payload, secret) {
   const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const body = b64(enc.encode(JSON.stringify(payload)));
-  const signature = b64(await crypto.subtle.sign('HMAC', key, enc.encode(body)));
-  return body + '.' + signature;
+  return body + '.' + b64(await crypto.subtle.sign('HMAC', key, enc.encode(body)));
 }
 async function verify(token, secret) {
   try {
@@ -76,17 +77,61 @@ async function readJson(request) {
   if (length > 12000) throw new Error('Requête trop volumineuse.');
   return request.json();
 }
+async function deviceHash(request) {
+  const key = request.headers.get('X-Device-Key') || '';
+  if (!uuidPattern.test(key)) return null;
+  const digest = await crypto.subtle.digest('SHA-256', enc.encode(key));
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+function parseDate(value) {
+  const date = value ? new Date(value) : new Date();
+  return Number.isNaN(date.getTime()) ? new Date() : date;
+}
 
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '');
   const secure = url.protocol === 'https:';
-  if (!env.DATABASE_URL || !env.AUTH_SECRET || env.AUTH_SECRET.length < 32) {
-    return response({ error: 'Configuration serveur incomplète.' }, 503);
+  if (!env.DATABASE_URL) return response({ error: 'Le secret DATABASE_URL doit être configuré dans Cloudflare.' }, 503);
+  if ((path.startsWith('/api/auth/')) && (!env.AUTH_SECRET || env.AUTH_SECRET.length < 32)) {
+    return response({ error: 'Le secret AUTH_SECRET doit contenir au moins 32 caractères dans Cloudflare.' }, 503);
   }
   const sql = neon(env.DATABASE_URL);
 
   try {
+    if (request.method === 'GET' && path === '/api/health') {
+      const rows = await sql`SELECT current_database() AS database, NOW() AS server_time`;
+      return response({ ok: true, database: rows[0].database, serverTime: rows[0].server_time });
+    }
+
+    if (request.method === 'GET' && path === '/api/courses') {
+      const courses = await sql`SELECT id, titre, matiere, niveau, description, fichier_url, created_at FROM public.cours ORDER BY created_at DESC LIMIT 100`;
+      return response({ courses });
+    }
+
+    if (request.method === 'POST' && path === '/api/quiz-results/sync') {
+      const hash = await deviceHash(request);
+      if (!hash) return response({ error: 'Identifiant de synchronisation invalide.' }, 400);
+      const body = await readJson(request);
+      if (!body || !Array.isArray(body.results) || body.results.length > 200) return response({ error: 'Format de résultats invalide.' }, 400);
+      let saved = 0;
+      for (const item of body.results) {
+        const score = Number(item && item.score);
+        if (!item || !uuidPattern.test(String(item.id || '')) || !subjects.has(item.subject) || !Number.isInteger(score) || score < 0 || score > 20) continue;
+        const date = parseDate(item.date);
+        const inserted = await sql`INSERT INTO public.scores_quiz (eleve_id, matiere, score, total, result_uid, device_key_hash, quiz_date, created_at) VALUES (NULL, ${item.subject}, ${score}, 20, ${item.id}::uuid, ${hash}, ${date}::timestamp, ${date}::timestamp) ON CONFLICT (result_uid) DO NOTHING RETURNING result_uid`;
+        saved += inserted.length;
+      }
+      return response({ ok: true, saved, received: body.results.length });
+    }
+
+    if (request.method === 'GET' && path === '/api/quiz-results') {
+      const hash = await deviceHash(request);
+      if (!hash) return response({ error: 'Identifiant de synchronisation invalide.' }, 400);
+      const results = await sql`SELECT result_uid::text AS id, matiere AS subject, score, total, COALESCE(quiz_date, created_at) AS date FROM public.scores_quiz WHERE device_key_hash = ${hash} ORDER BY COALESCE(quiz_date, created_at) DESC LIMIT 500`;
+      return response({ results });
+    }
+
     if (request.method === 'POST' && path === '/api/auth/register') {
       const body = await readJson(request);
       const name = String(body.nom_complet || '').trim();
@@ -99,9 +144,8 @@ export async function onRequest({ request, env }) {
       const hash = await passwordHash(password);
       const inserted = await sql`INSERT INTO public.utilisateurs (nom_complet, email, mot_de_passe_hash, filiere, role) VALUES (${name}, ${email}, ${hash}, ${filiere || null}, 'eleve') ON CONFLICT (email) DO NOTHING RETURNING id, nom_complet, email, filiere, role, created_at`;
       if (!inserted.length) return response({ error: 'Un compte utilise déjà cette adresse e-mail.' }, 409);
-      const user = inserted[0];
-      const token = await sign({ sub: user.id, exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS }, env.AUTH_SECRET);
-      return response({ ok: true, user: publicUser(user) }, 201, { 'Set-Cookie': sessionCookie(token, secure) });
+      const token = await sign({ sub: inserted[0].id, exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS }, env.AUTH_SECRET);
+      return response({ ok: true, user: publicUser(inserted[0]) }, 201, { 'Set-Cookie': sessionCookie(token, secure) });
     }
 
     if (request.method === 'POST' && path === '/api/auth/login') {
@@ -110,17 +154,14 @@ export async function onRequest({ request, env }) {
       const password = String(body.password || '');
       if (!validEmail(email) || !password || password.length > 128) return response({ error: 'E-mail ou mot de passe incorrect.' }, 401);
       const rows = await sql`SELECT id, nom_complet, email, mot_de_passe_hash, filiere, role, created_at FROM public.utilisateurs WHERE email = ${email} LIMIT 1`;
-      if (!rows.length || !await verifyPassword(password, rows[0].mot_de_passe_hash)) {
-        return response({ error: 'E-mail ou mot de passe incorrect.' }, 401);
-      }
-      const user = rows[0];
-      const token = await sign({ sub: user.id, exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS }, env.AUTH_SECRET);
-      return response({ ok: true, user: publicUser(user) }, 200, { 'Set-Cookie': sessionCookie(token, secure) });
+      if (!rows.length || !await verifyPassword(password, rows[0].mot_de_passe_hash)) return response({ error: 'E-mail ou mot de passe incorrect.' }, 401);
+      const token = await sign({ sub: rows[0].id, exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS }, env.AUTH_SECRET);
+      return response({ ok: true, user: publicUser(rows[0]) }, 200, { 'Set-Cookie': sessionCookie(token, secure) });
     }
 
     if (request.method === 'GET' && path === '/api/auth/me') {
       const session = await verify(cookieValue(request, COOKIE), env.AUTH_SECRET);
-      if (!session) return response({ user: null }, 200);
+      if (!session) return response({ user: null });
       const rows = await sql`SELECT id, nom_complet, email, filiere, role, created_at FROM public.utilisateurs WHERE id = ${session.sub} LIMIT 1`;
       return response({ user: rows.length ? publicUser(rows[0]) : null });
     }
@@ -131,7 +172,7 @@ export async function onRequest({ request, env }) {
 
     return response({ error: 'Route introuvable.' }, 404);
   } catch (error) {
-    console.error('Auth API error:', error);
+    console.error('Réussite Cloudflare API error:', error);
     return response({ error: 'Le service est momentanément indisponible. Réessayez plus tard.' }, 500);
   }
 }
