@@ -71,7 +71,9 @@
         $('start-quiz').disabled = true; notice('Le catalogue D1 ne contient actuellement aucune matière active. Aucune question de démonstration ne sera affichée.'); return;
       }
       showSubjectButtons();
-      await selectSubject(state.subjects[0].id);
+      const requested = Number(new URLSearchParams(location.search).get('matiere_id'));
+      const initial = state.subjects.find(x => x.id === requested) || state.subjects[0];
+      await selectSubject(initial.id);
     } catch (error) { notice(error.message, 'error'); $('start-quiz').disabled = true; }
   }
   function currentValue() {
