@@ -94,7 +94,7 @@ export async function onRequest({ request, env }) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
   const secure = url.protocol === 'https:';
-  if (!env.DB) return json({ error: 'La liaison D1 DB n’est pas configurée dans Cloudflare Pages.' }, 503);
+  if (!env.DB) return json({ error: 'La liaison D1 DB n’est pas configurée dans Cloudflare Worker.' }, 503);
   if (!env.AUTH_SECRET || env.AUTH_SECRET.length < 32) {
     return json({ error: 'Le secret AUTH_SECRET doit contenir au moins 32 caractères dans les variables d’environnement Cloudflare.' }, 503);
   }
