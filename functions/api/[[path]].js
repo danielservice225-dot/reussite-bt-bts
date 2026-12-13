@@ -77,7 +77,7 @@ async function readJson(request) {
   if (length > 12000) throw new Error('Requête trop volumineuse.');
   return request.json();
 }
-async async function currentSession(request, env) {
+async function currentSession(request, env) {
   if (!env.AUTH_SECRET || env.AUTH_SECRET.length < 32) return null;
   const token = cookieValue(request, COOKIE);
   const session = await verify(token, env.AUTH_SECRET);
