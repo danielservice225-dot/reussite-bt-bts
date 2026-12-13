@@ -400,6 +400,35 @@ export async function onRequest({ request, env }) {
       return json({ok:true});
     }
 
+    if (request.method === 'GET' && path === '/api/teacher/courses') {
+      const user = await currentUser(request, env);
+      if (!teacherRole(user)) return json({ error: 'Accès enseignant requis.' }, 403);
+      const rows = await env.DB.prepare('SELECT id,titre,matiere,niveau,description,contenu,fichier_url,exercices_json,publie,created_at,updated_at FROM cours WHERE auteur_id=? OR ?=1 ORDER BY created_at DESC LIMIT 200').bind(user.id,user.role==='admin'?1:0).all();
+      return json({ cours: rows.results || [] });
+    }
+
+    const teacherQuizMatch = path.match(/^\/api\/teacher\/quizzes\/(\d+)$/);
+    if (teacherQuizMatch && ['PUT','DELETE'].includes(request.method)) {
+      const user = await currentUser(request, env);
+      if (!teacherRole(user)) return json({ error: 'Accès enseignant requis.' }, 403);
+      if (!await csrfValid(request, user.session)) return json({ error: 'Jeton CSRF invalide.' }, 403);
+      const id = Number(teacherQuizMatch[1]);
+      const existing = await env.DB.prepare('SELECT id,auteur_id FROM quiz WHERE id=?').bind(id).first();
+      if (!existing) return json({ error: 'Quiz introuvable.' }, 404);
+      if (user.role !== 'admin' && existing.auteur_id !== null && Number(existing.auteur_id) !== user.id) return json({ error: 'Modification non autorisée.' }, 403);
+      if (request.method === 'DELETE') {
+        await env.DB.prepare('DELETE FROM quiz WHERE id=?').bind(id).run();
+        return json({ ok: true });
+      }
+      const body = await readJson(request);
+      const title = String(body.titre || '').trim();
+      const subjectId = Number(body.matiere_id);
+      if (title.length < 3 || title.length > 180 || !Number.isInteger(subjectId)) return json({ error: 'Informations du quiz invalides.' }, 400);
+      await env.DB.prepare('UPDATE quiz SET titre=?,description=?,matiere_id=?,duree_secondes=?,niveau=?,publie=?,updated_at=CURRENT_TIMESTAMP WHERE id=?')
+        .bind(title,String(body.description||'').slice(0,2000),subjectId,Math.max(0,Math.min(86400,Number(body.duree_secondes)||0)),String(body.niveau||'BT-BTS'),body.publie===true?1:0,id).run();
+      return json({ ok: true });
+    }
+
     if (request.method === 'GET' && path === '/api/teacher/quizzes') {
       const user=await currentUser(request,env);
       if(!teacherRole(user))return json({error:'Accès enseignant requis.'},403);
