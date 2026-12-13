@@ -77,9 +77,12 @@ function validEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 150;
 }
 async function readJson(request) {
+  const maxBytes = 512000;
   const length = Number(request.headers.get('content-length') || 0);
-  if (length > 12000) throw new Error('Requête trop volumineuse.');
-  return request.json();
+  if (length > maxBytes) throw new Error('Requête trop volumineuse.');
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).byteLength > maxBytes) throw new Error('Requête trop volumineuse.');
+  try { return JSON.parse(raw); } catch { throw new Error('Corps JSON invalide.'); }
 }
 async function digestText(value) {
   const bytes = await crypto.subtle.digest('SHA-256', enc.encode(String(value)));
@@ -219,7 +222,7 @@ export async function onRequest({ request, env }) {
       const password = String(body.password || '');
       if (name.length < 2 || name.length > 150) return json({ error: 'Indiquez votre nom complet.' }, 400);
       if (!validEmail(email)) return json({ error: 'Adresse e-mail invalide.' }, 400);
-      if (password.length < 10 || password.length > 128) return json({ error: 'Le mot de passe doit contenir au moins 10 caractères.' }, 400);
+      if (password.length < 10 || password.length > 128 || !/[A-Za-z]/.test(password) || !/\d/.test(password)) return json({ error: 'Le mot de passe doit contenir au moins 10 caractères, une lettre et un chiffre.' }, 400);
       if (!await rateLimit(env, request, 'register', email, 5)) return json({ error: 'Trop de tentatives de création de compte. Réessayez dans 15 minutes.' }, 429);
       const hash = await passwordHash(password);
       const result = await env.DB.prepare(
@@ -385,7 +388,9 @@ export async function onRequest({ request, env }) {
       const body = await readJson(request);
       const titre=String(body.titre||'').trim(), matiere=String(body.matiere||'').trim(), niveau=String(body.niveau||'BT-BTS').trim();
       if (titre.length<3 || titre.length>180 || !matiere || niveau.length>50) return json({ error: 'Informations du cours invalides.' }, 400);
-      const result=await env.DB.prepare('INSERT INTO cours (auteur_id,titre,matiere,niveau,description,contenu,fichier_url,exercices_json,publie,updated_at) VALUES (?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)').bind(user.id,titre,matiere,niveau,String(body.description||'').slice(0,2000),String(body.contenu||''),String(body.fichier_url||'').slice(0,1000),JSON.stringify(Array.isArray(body.exercices)?body.exercices:[]),body.publie===true?1:0).run();
+      let resource='';
+      if(body.fichier_url){try{const parsed=new URL(String(body.fichier_url));if(!['https:','http:'].includes(parsed.protocol))throw new Error();resource=parsed.href;}catch{return json({error:'Le lien du support doit être une URL HTTP ou HTTPS valide.'},400);}}
+      const result=await env.DB.prepare('INSERT INTO cours (auteur_id,titre,matiere,niveau,description,contenu,fichier_url,exercices_json,publie,updated_at) VALUES (?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP)').bind(user.id,titre,matiere,niveau,String(body.description||'').slice(0,2000),String(body.contenu||''),resource,JSON.stringify(Array.isArray(body.exercices)?body.exercices:[]),body.publie===true?1:0).run();
       return json({ ok:true, id:result.meta.last_row_id },201);
     }
 
@@ -520,6 +525,8 @@ export async function onRequest({ request, env }) {
 
     return json({ error: 'Route introuvable.' }, 404);
   } catch (error) {
+    if (error?.message === 'Requête trop volumineuse.') return json({ error: error.message }, 413);
+    if (error?.message === 'Corps JSON invalide.') return json({ error: error.message }, 400);
     console.error('Réussite BT-BTS D1 API:', error);
     return json({ error: 'Le service est momentanément indisponible. Vérifiez la configuration D1 et réessayez.' }, 500);
   }
