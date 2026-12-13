@@ -175,7 +175,7 @@ export async function onRequest({ request, env }) {
 
     if (request.method === 'GET' && path === '/api/courses') {
       const { results = [] } = await env.DB.prepare(
-        'SELECT id, titre, matiere, niveau, description, fichier_url, created_at FROM cours WHERE publie = 1 ORDER BY created_at DESC LIMIT 100'
+        'SELECT id, titre, matiere, niveau, description, contenu, fichier_url, exercices_json, created_at, updated_at FROM cours WHERE publie = 1 ORDER BY created_at DESC LIMIT 100'
       ).all();
       return json({ courses: results });
     }
