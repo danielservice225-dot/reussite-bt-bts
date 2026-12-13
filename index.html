@@ -247,7 +247,7 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
         <a class="text-sm font-semibold text-slate-600 transition hover:text-brand" href="quiz.html">Quiz</a>
         <a class="text-sm font-semibold text-slate-600 transition hover:text-brand" href="progression.html">Progression</a>
         <a class="text-sm font-semibold text-slate-600 transition hover:text-brand" href="enseignant.html">Espace enseignant</a>
-      </nav>
+      <a class="text-sm font-extrabold text-brand" href="auth.html">Connexion</a></nav>
       <div class="hidden items-center gap-3 lg:flex">
         <a href="quiz.html" class="rounded-lg bg-[#FACC15] px-5 py-3 text-sm font-extrabold text-[#091E42] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#EAB308]">Commencer à réviser <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-icon w-5 h-5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
       </div>
@@ -261,8 +261,9 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
       <a class="rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50" href="quiz.html">Quiz</a>
       <a class="rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50" href="progression.html">Progression</a>
       <a class="rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50" href="enseignant.html">Espace enseignant</a>
+      <a class="rounded-lg px-4 py-3 text-sm font-extrabold text-brand hover:bg-blue-50" href="auth.html#connexion">Connexion / Inscription</a>
       <a class="mt-2 rounded-lg bg-[#FACC15] px-4 py-3 text-center text-sm font-extrabold text-[#091E42] hover:bg-[#EAB308]" href="quiz.html">Commencer à réviser <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-icon w-5 h-5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-    </nav>
+    <a class="rounded-lg px-4 py-3 text-sm font-extrabold text-brand" href="auth.html">Connexion / Inscription</a></nav>
   </header>
 
   <main>
@@ -404,5 +405,9 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 
+
+<script src="api-config.js"></script>
+<script src="assets/js/database.js"></script>
+  <script src="assets/js/session.js"></script>
 </body>
 </html>
