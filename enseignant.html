@@ -185,6 +185,45 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
 }
 </style>
 
+
+<style id="premium-page-refinement-2026">
+/* Finition visuelle commune — contenu, navigation et scripts métier préservés. */
+:root{--premium-ink:#091e42;--premium-blue:#1d5bff;--premium-line:rgba(148,163,184,.22);--premium-shadow:0 18px 48px rgba(9,30,66,.09)}
+html{scroll-padding-top:88px}
+body{color:#172b4d;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header.sticky{border-color:rgba(148,163,184,.18)!important;background:rgba(255,255,255,.88)!important;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:0 5px 24px rgba(9,30,66,.035)}
+header nav a{transition:color .2s ease,opacity .2s ease}
+header nav a:hover{color:var(--premium-blue)!important}
+.hero{background-image:linear-gradient(125deg,#164bd7,#0d2c68)!important}
+.hero-panel,.hero-blue-panel,.hero-copy{background-image:linear-gradient(125deg,rgba(29,91,255,.97),rgba(13,44,104,.94))!important}
+.hero h1,.hero-title{letter-spacing:-.045em;text-wrap:balance}
+.hero p{max-width:62ch}
+.card,.subject-card,.db-panel,.db-kpi,.question-card,.quiz-shell,.faq-item,.faq-card{border:1px solid var(--premium-line);box-shadow:0 8px 28px rgba(9,30,66,.055);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.card:hover,.subject-card:hover,.db-panel:hover,.db-kpi:hover{transform:translateY(-3px);border-color:rgba(29,91,255,.2);box-shadow:var(--premium-shadow)}
+.subject-icon,.icon,.db-panel-icon,.db-kpi-symbol,.db-subject-icon,.result-icon{border:1px solid rgba(29,91,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+a.gold,button.gold,.gold-btn,.next-button,#start-quiz,#restart-quiz,#reset-stats{
+ position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,255,255,.62)!important;
+ box-shadow:0 8px 22px rgba(9,30,66,.10),inset 0 1px 0 rgba(255,255,255,.45);
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+a.gold::after,button.gold::after,.gold-btn::after,.next-button::after,#start-quiz::after,#restart-quiz::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.32),transparent 48%,rgba(255,255,255,.12));opacity:.75
+}
+a.gold:hover,button.gold:hover,.gold-btn:hover,.next-button:hover,#start-quiz:hover,#restart-quiz:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 13px 28px rgba(9,30,66,.16),inset 0 1px 0 rgba(255,255,255,.55)}
+a.gold:active,button.gold:active,.gold-btn:active,.next-button:active,#start-quiz:active,#restart-quiz:active{transform:translateY(0) scale(.985)}
+.subject-tab,.answer-option,.faq-question{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+.subject-tab:hover,.answer-option:hover{border-color:rgba(29,91,255,.35)!important;transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(29,91,255,.42)!important;outline-offset:3px}
+img{height:auto}
+@media(max-width:768px){
+ header.sticky{backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%)}
+ .hero{background:#123d9f!important}
+ .card:hover,.subject-card:hover,.db-panel:hover,.db-kpi:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
 </head>
 <body id="top" class="bg-white antialiased">
 <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur"><div class="wrap flex h-[76px] items-center justify-between gap-5"><a href="index.html" class="flex shrink-0 items-center gap-2.5" aria-label="Réussite BT-BTS"><span class="brand-mark relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style="background:#1D5BFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Z"/><path d="M6 10v5c3.5 2.5 8.5 2.5 12 0v-5M22 8v6"/></svg><span class="brand-dot" style="position:absolute;width:6px;height:6px;border-radius:50%;background:#FACC15;transform:translate(11px,-11px)"></span></span>
