@@ -32,7 +32,17 @@ ALTER TABLE resultats ADD COLUMN tentative_uid TEXT;
 ALTER TABLE resultats ADD COLUMN created_at TEXT;
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_resultats_tentative_uid
-  ON resultats(tentative_uid) WHERE tentative_uid IS NOT NULL;
+  ON resultats(tentative_uid);
+CREATE TABLE IF NOT EXISTS reponses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  question_id INTEGER NOT NULL,
+  texte TEXT NOT NULL,
+  est_correcte INTEGER NOT NULL DEFAULT 0 CHECK (est_correcte IN (0,1)),
+  ordre INTEGER NOT NULL DEFAULT 0,
+  FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_answers_question ON reponses(question_id, ordre);
+
 CREATE INDEX IF NOT EXISTS idx_resultats_user_date
   ON resultats(utilisateur_id, date_passage DESC);
 CREATE INDEX IF NOT EXISTS idx_quiz_subject_published
