@@ -233,6 +233,87 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
 }
 </style>
 
+
+<style id="premium-home-refinement">
+:root{
+  --surface-glass:rgba(255,255,255,.12);
+  --surface-glass-border:rgba(255,255,255,.26);
+  --surface-glass-shadow:0 10px 28px rgba(4,18,44,.14);
+  --motion-premium:cubic-bezier(.2,.75,.25,1);
+}
+body{font-feature-settings:"ss01" on,"cv11" on}
+.hero-section{background:#102b58!important}
+.hero-blue-panel{background:#12366f!important;box-shadow:18px 0 42px rgba(5,20,48,.12)}
+.hero-title{letter-spacing:-.045em!important}
+.hero-section .hero-copy>p{color:rgba(239,246,255,.88)!important}
+.hero-section .hero-copy>div:first-child{
+  background:rgba(255,255,255,.075)!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
+}
+.hero-section a,
+section a.rounded-lg,
+.mobile-menu a,
+#mobileMenu a,
+button{
+  transition:transform .24s var(--motion-premium),background-color .24s ease,
+  border-color .24s ease,box-shadow .24s ease,color .2s ease;
+}
+.hero-section a.inline-flex,
+section a.rounded-lg,
+header a[href="auth.html"],
+#mobileMenu a[href="auth.html#connexion"]{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 7px 20px rgba(7,24,55,.12);
+}
+.hero-section a.inline-flex::after,
+section a.rounded-lg::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.24),transparent 42%);
+  opacity:.55;transition:opacity .24s ease
+}
+.hero-section a[href="quiz.html"],
+section a[href="quiz.html"].rounded-lg{
+  background:rgba(250,204,21,.92)!important;
+  border-color:rgba(255,255,255,.42)!important;
+  color:#091e42!important;
+  box-shadow:0 8px 22px rgba(9,30,66,.18),inset 0 1px rgba(255,255,255,.48)
+}
+.hero-section a[href="matieres.html"]{
+  background:rgba(255,255,255,.105)!important;
+  border-color:rgba(255,255,255,.34)!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px rgba(255,255,255,.14),0 8px 22px rgba(4,18,44,.12)
+}
+.hero-section a:hover,section a.rounded-lg:hover,button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 26px rgba(9,30,66,.16)
+}
+.hero-section a:hover::after,section a.rounded-lg:hover::after{opacity:.95}
+.hero-section a:active,section a.rounded-lg:active,button:active{transform:translateY(0) scale(.985)}
+a:focus-visible,button:focus-visible{
+  outline:3px solid #facc15!important;outline-offset:3px!important
+}
+.benefit-card{
+  border:1px solid #e5eaf1;border-radius:16px;
+  box-shadow:0 5px 18px rgba(9,30,66,.035);
+  transition:transform .28s var(--motion-premium),box-shadow .28s ease,border-color .28s ease
+}
+.benefit-card:hover{transform:translateY(-4px);border-color:#cbd8ee;box-shadow:0 16px 34px rgba(9,30,66,.085)}
+.icon-box{border:1px solid rgba(29,91,255,.08);background:#f0f4fb;border-radius:14px}
+.partner-mark{border-radius:13px;transition:transform .24s var(--motion-premium),border-color .24s ease,box-shadow .24s ease}
+.partner-mark:hover{transform:translateY(-2px);border-color:#cbd8ee;box-shadow:0 8px 20px rgba(9,30,66,.06)}
+.hero-stats{box-shadow:0 12px 34px rgba(9,30,66,.075)!important;border-color:#e8edf4!important}
+@media(max-width:768px){
+ .hero-blue-panel{background:#12366f!important}
+ .hero-section a.inline-flex,section a.rounded-lg{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-section a,section a.rounded-lg,button,.benefit-card,.partner-mark{transition:none!important}
+ .hero-section a:hover,section a.rounded-lg:hover,button:hover,.benefit-card:hover,.partner-mark:hover{transform:none!important}
+}
+</style>
 </head>
 <body id="top" class="bg-white antialiased">
   <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
@@ -261,6 +342,7 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
       <a class="rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50" href="quiz.html">Quiz</a>
       <a class="rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50" href="progression.html">Progression</a>
       <a class="rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50" href="enseignant.html">Espace enseignant</a>
+      <a class="rounded-lg px-4 py-3 text-sm font-extrabold text-brand hover:bg-blue-50" href="auth.html#connexion">Connexion / Inscription</a>
       <a class="mt-2 rounded-lg bg-[#FACC15] px-4 py-3 text-center text-sm font-extrabold text-[#091E42] hover:bg-[#EAB308]" href="quiz.html">Commencer à réviser <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-icon w-5 h-5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     <a class="rounded-lg px-4 py-3 text-sm font-extrabold text-brand" href="auth.html">Connexion / Inscription</a></nav>
   </header>
