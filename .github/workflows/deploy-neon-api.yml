@@ -36,13 +36,13 @@ jobs:
             echo "::error::Add the NEON_API_KEY repository secret before deploying."
             exit 1
           fi
-          neon functions deploy reussiteapi --src functions/reussiteapi --branch production --wait
+          neon functions deploy reussiteapi --src functions/reussiteapi --project-id wandering-feather-69279748 --branch production --wait
 
       - name: Publish the function URL to the static website
         env:
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
         run: |
-          neon functions get reussiteapi --branch production --output json > /tmp/neon-function.json
+          neon functions get reussiteapi --project-id wandering-feather-69279748 --branch production --output json > /tmp/neon-function.json
           API_URL="$(node -e "const x=require('/tmp/neon-function.json'); console.log(x.invocation_url || x.data?.invocation_url || '')")"
           if [ -z "$API_URL" ]; then
             echo "::error::Unable to read the deployed Neon Function URL."
