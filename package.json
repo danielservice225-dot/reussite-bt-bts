@@ -12,5 +12,8 @@
   },
   "scripts": {
     "check": "node --check functions/reussiteapi/index.js && node --check assets/js/database.js && node --check api-config.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
   }
 }
