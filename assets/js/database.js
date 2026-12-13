@@ -69,9 +69,9 @@
   function renderDatabaseCourses(courses) {
     if (!courses.length || !/matieres\.html$|enseignant\.html$/.test(window.location.pathname)) return;
     const main = document.querySelector('main');
-    if (!main || document.getElementById('neon-courses-section')) return;
+    if (!main || document.getElementById('d1-courses-section')) return;
     const section = document.createElement('section');
-    section.id = 'neon-courses-section';
+    section.id = 'd1-courses-section';
     section.className = 'pad bg-white';
     const cards = courses.map(course => {
       const title = escapeHtml(course.titre);
@@ -87,7 +87,7 @@
         '</article>';
     }).join('');
     section.innerHTML = '<div class="wrap" style="width:min(1160px,calc(100% - 32px));margin-inline:auto">' +
-      '<p style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1d5bff">Ressources connectées à Neon</p>' +
+      '<p style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1d5bff">Ressources connectées à Cloudflare D1</p>' +
       '<h2 style="margin-top:10px;font-size:clamp(24px,3vw,34px);font-weight:800;color:#091e42">Cours publiés par les enseignants</h2>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px">' + cards + '</div></div>';
     main.appendChild(section);
@@ -110,6 +110,7 @@
   async function request(path, options = {}) {
     if (!API_BASE) throw new Error('API_NOT_CONFIGURED');
     const response = await fetch(API_BASE + path, {
+      credentials: 'same-origin',
       ...options,
       headers: {
         'Content-Type': 'application/json',
@@ -129,7 +130,7 @@
 
     const results = ensureServerIds(readLocalResults());
     if (!results.length) {
-      setStatus('Base de données connectée. Vos prochains résultats seront synchronisés.', 'ok');
+      setStatus('Cloudflare D1 connecté. Vos prochains résultats seront synchronisés.', 'ok');
     } else {
       setStatus('Synchronisation de vos résultats en cours…', 'pending');
     }
@@ -169,7 +170,7 @@
         }
       }
       writeLocalResults(merged);
-      setStatus('Base connectée · ' + (remote.results || []).length + ' résultat(s) synchronisé(s).', 'ok');
+      setStatus('Cloudflare D1 connecté · ' + (remote.results || []).length + ' résultat(s) synchronisé(s).', 'ok');
       return { synced: true, count: (remote.results || []).length };
     } catch (error) {
       console.error('Synchronisation Réussite BT-BTS :', error);
@@ -187,7 +188,7 @@
       renderDatabaseCourses(courses);
       return courses;
     } catch (error) {
-      console.warn('Chargement des cours depuis Neon impossible :', error);
+      console.warn('Chargement des cours depuis Cloudflare D1 impossible :', error);
       return [];
     }
   }
