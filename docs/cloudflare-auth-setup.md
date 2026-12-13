@@ -15,8 +15,8 @@ Ne jamais placer ces valeurs dans GitHub, dans un fichier du dépôt ou dans le 
 4. Déployer la branche contenant ces changements.
 5. Vérifier `/api/auth/me` : la réponse attendue sans session est `{"user":null}`.
 
-La fonction Pages `functions/api/[[path]].js` expose :
-- `POST /api/auth/register`
+La fonction Pages `functions/api/[[path]].js` expose les routes :
+- `GET /api/health`\n- `GET /api/courses`\n- `POST /api/quiz-results/sync`\n- `GET /api/quiz-results`\n- `POST /api/auth/register`
 - `POST /api/auth/login`
 - `GET /api/auth/me`
 - `POST /api/auth/logout`
