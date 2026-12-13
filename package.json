@@ -8,7 +8,7 @@
   },
   "dependencies": {},
   "scripts": {
-    "check": "node --check assets/js/database.js && node --check assets/js/auth.js && node --check assets/js/session.js && node --check src/index.js && node --check 'functions/api/[[path]].js'",
+    "check": "node --check assets/js/database.js && node --check assets/js/auth.js && node --check assets/js/session.js && node --check assets/js/modern-navigation.js && node --check src/index.js && node --check 'functions/api/[[path]].js'",
     "test": "npm run check"
   },
   "devDependencies": {
