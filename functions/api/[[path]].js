@@ -6,10 +6,12 @@ const subjects = new Set(['Mathématiques', 'Économie-Droit', 'Culture généra
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function json(data, status = 200, headers = {}) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers }
-  });
+  const responseHeaders = new Headers({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  for (const [name, value] of Object.entries(headers)) {
+    if (name.toLowerCase() === 'set-cookie' && Array.isArray(value)) value.forEach(cookie => responseHeaders.append('Set-Cookie', cookie));
+    else responseHeaders.set(name, String(value));
+  }
+  return new Response(JSON.stringify(data), { status, headers: responseHeaders });
 }
 function b64(bytes) {
   let binary = '';
@@ -65,7 +67,7 @@ function clearCookie(secure) {
   return COOKIE + '=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' + (secure ? '; Secure' : '');
 }
 function publicUser(user) {
-  return { id: user.id, nom_complet: user.nom_complet, email: user.email, filiere: user.filiere, role: user.role, created_at: user.created_at };
+  return { id: user.id, nom_complet: user.nom_complet, email: user.email, filiere: user.filiere, niveau: user.niveau || null, role: user.role, created_at: user.created_at };
 }
 function validEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 150;
@@ -213,13 +215,14 @@ export async function onRequest({ request, env }) {
       if (name.length < 2 || name.length > 150) return json({ error: 'Indiquez votre nom complet.' }, 400);
       if (!validEmail(email)) return json({ error: 'Adresse e-mail invalide.' }, 400);
       if (password.length < 10 || password.length > 128) return json({ error: 'Le mot de passe doit contenir au moins 10 caractères.' }, 400);
+      if (!await rateLimit(env, request, 'register', email, 5)) return json({ error: 'Trop de tentatives de création de compte. Réessayez dans 15 minutes.' }, 429);
       const hash = await passwordHash(password);
       const result = await env.DB.prepare(
         "INSERT INTO utilisateurs (nom_complet, email, mot_de_passe_hash, filiere, role) VALUES (?, ?, ?, ?, 'eleve') ON CONFLICT(email) DO NOTHING"
       ).bind(name, email, hash, filiere || null).run();
       if (!result.success || result.meta.changes !== 1) return json({ error: 'Un compte utilise déjà cette adresse e-mail.' }, 409);
       const user = await env.DB.prepare(
-        'SELECT id, nom_complet, email, filiere, role, created_at FROM utilisateurs WHERE email = ?'
+        'SELECT id, nom_complet, email, filiere, niveau, role, created_at FROM utilisateurs WHERE email = ?'
       ).bind(email).first();
       const created = await createSession(user.id, env);
       return json({ ok: true, user: publicUser(user) }, 201, {
@@ -232,11 +235,11 @@ export async function onRequest({ request, env }) {
       const email = String(body.email || '').trim().toLowerCase();
       const password = String(body.password || '');
       if (!validEmail(email) || !password || password.length > 128) return json({ error: 'E-mail ou mot de passe incorrect.' }, 401);
+      if (!await rateLimit(env, request, 'login', email, 8)) return json({ error: 'Trop de tentatives. Réessayez dans 15 minutes.' }, 429);
       const user = await env.DB.prepare(
-        'SELECT id, nom_complet, email, mot_de_passe_hash, filiere, role, created_at FROM utilisateurs WHERE email = ? LIMIT 1'
+        'SELECT id, nom_complet, email, mot_de_passe_hash, filiere, niveau, role, created_at FROM utilisateurs WHERE email = ? LIMIT 1'
       ).bind(email).first();
       if (!user || !await verifyPassword(password, user.mot_de_passe_hash)) return json({ error: 'E-mail ou mot de passe incorrect.' }, 401);
-      if (!await rateLimit(env, request, 'login', email, 8)) return json({ error: 'Trop de tentatives. Réessayez dans 15 minutes.' }, 429);
       const created = await createSession(user.id, env);
       return json({ ok: true, user: publicUser(user) }, 200, {
         'Set-Cookie': [setCookie(created.token, secure), csrfCookie(created.csrf, secure)]
@@ -247,7 +250,7 @@ export async function onRequest({ request, env }) {
       const session = await sessionFor(request, env);
       if (!session) return json({ user: null });
       const user = await env.DB.prepare(
-        'SELECT id, nom_complet, email, filiere, role, created_at FROM utilisateurs WHERE id = ? LIMIT 1'
+        'SELECT id, nom_complet, email, filiere, niveau, role, created_at FROM utilisateurs WHERE id = ? LIMIT 1'
       ).bind(session.id).first();
       return json({ user: user ? publicUser(user) : null });
     }
