@@ -401,11 +401,15 @@ export async function onRequest({ request, env }) {
       const id=Number(courseMatch[1]);
       const existing=await env.DB.prepare('SELECT id,auteur_id FROM cours WHERE id=?').bind(id).first();
       if(!existing)return json({error:'Cours introuvable.'},404);
-      if(user.role!=='admin' && existing.auteur_id!==null && Number(existing.auteur_id)!==user.id)return json({error:'Modification non autorisée.'},403);
+      if(user.role!=='admin' && Number(existing.auteur_id)!==user.id)return json({error:'Modification non autorisée.'},403);
       if(request.method==='DELETE'){await env.DB.prepare('DELETE FROM cours WHERE id=?').bind(id).run();return json({ok:true});}
       const body=await readJson(request);
+      const title=String(body.titre||'').trim(), subject=String(body.matiere||'').trim();
+      if(title.length<3||title.length>180||!subject||String(body.niveau||'BT-BTS').length>50)return json({error:'Informations du cours invalides.'},400);
+      let resource='';
+      if(body.fichier_url){try{const parsed=new URL(String(body.fichier_url));if(!['https:','http:'].includes(parsed.protocol))throw new Error();resource=parsed.href;}catch{return json({error:'Le lien du support doit être une URL HTTP ou HTTPS valide.'},400);}}
       await env.DB.prepare('UPDATE cours SET titre=?,matiere=?,niveau=?,description=?,contenu=?,fichier_url=?,exercices_json=?,publie=?,updated_at=CURRENT_TIMESTAMP WHERE id=?')
-        .bind(String(body.titre||'').trim(),String(body.matiere||'').trim(),String(body.niveau||'BT-BTS'),String(body.description||'').slice(0,2000),String(body.contenu||''),String(body.fichier_url||'').slice(0,1000),JSON.stringify(Array.isArray(body.exercices)?body.exercices:[]),body.publie===true?1:0,id).run();
+        .bind(title,subject,String(body.niveau||'BT-BTS'),String(body.description||'').slice(0,2000),String(body.contenu||''),resource,JSON.stringify(Array.isArray(body.exercices)?body.exercices:[]),body.publie===true?1:0,id).run();
       return json({ok:true});
     }
 
@@ -423,7 +427,7 @@ export async function onRequest({ request, env }) {
       const quizId = Number(teacherQuizMatch[1]);
       const quiz = await env.DB.prepare('SELECT id,auteur_id,titre,description,matiere_id,duree_secondes,niveau,publie FROM quiz WHERE id=?').bind(quizId).first();
       if (!quiz) return json({ error: 'Quiz introuvable.' }, 404);
-      if (user.role !== 'admin' && quiz.auteur_id !== null && Number(quiz.auteur_id) !== user.id) return json({ error: 'Consultation non autorisée.' }, 403);
+      if (user.role !== 'admin' && Number(quiz.auteur_id) !== user.id) return json({ error: 'Consultation non autorisée.' }, 403);
       const questions = await env.DB.prepare('SELECT id,enonce,explication,ordre,type,points,reponse_attendue,tolerance FROM questions WHERE quiz_id=? ORDER BY ordre,id').bind(quizId).all();
       const full = [];
       for (const q of questions.results || []) {
@@ -439,7 +443,7 @@ export async function onRequest({ request, env }) {
       const id = Number(teacherQuizMatch[1]);
       const existing = await env.DB.prepare('SELECT id,auteur_id FROM quiz WHERE id=?').bind(id).first();
       if (!existing) return json({ error: 'Quiz introuvable.' }, 404);
-      if (user.role !== 'admin' && existing.auteur_id !== null && Number(existing.auteur_id) !== user.id) return json({ error: 'Modification non autorisée.' }, 403);
+      if (user.role !== 'admin' && Number(existing.auteur_id) !== user.id) return json({ error: 'Modification non autorisée.' }, 403);
       if (request.method === 'DELETE') {
         await env.DB.prepare('DELETE FROM quiz WHERE id=?').bind(id).run();
         return json({ ok: true });
