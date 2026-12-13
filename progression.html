@@ -339,8 +339,12 @@ h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
  }
  $('reset-stats').addEventListener('click',()=>{if(!confirm('Effacer tous les résultats de quiz enregistrés sur cet appareil ? Cette action est irréversible.'))return;localStorage.removeItem(KEY);render()});
  window.addEventListener('storage',e=>{if(e.key===KEY)render()});
+ window.addEventListener('reussite:results-updated',render);
   
  render();
 })();
 </script>
+
+<script src="api-config.js"></script>
+<script src="assets/js/database.js"></script>
 </body></html>
