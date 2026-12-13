@@ -107,6 +107,11 @@
     node.style.color = state === 'ok' ? '#166534' : state === 'error' ? '#991b1b' : '#334155';
   }
 
+  function csrfToken() {
+    const item = document.cookie.split(';').map(x => x.trim()).find(x => x.startsWith('reussite_csrf='));
+    return item ? decodeURIComponent(item.slice('reussite_csrf='.length)) : '';
+  }
+
   async function request(path, options = {}) {
     if (!API_BASE) throw new Error('API_NOT_CONFIGURED');
     const response = await fetch(API_BASE + path, {
@@ -114,6 +119,8 @@
       ...options,
       headers: {
         'Content-Type': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest',
+        ...(options.method && options.method !== 'GET' ? { 'X-CSRF-Token': csrfToken() } : {}),
         ...(options.headers || {})
       }
     });
