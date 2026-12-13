@@ -78,12 +78,17 @@
       const subject = escapeHtml(course.matiere);
       const level = escapeHtml(course.niveau);
       const description = escapeHtml(course.description || 'Ressource pédagogique publiée par un enseignant.');
+      const content = escapeHtml(course.contenu || '');
       const fileUrl = safeFileUrl(course.fichier_url);
-      return '<article style="border:1px solid #e2e8f0;border-radius:16px;padding:20px;background:#fff;box-shadow:0 8px 24px rgba(9,30,66,.05)">' +
+      let exerciseCount = 0;
+      try { exerciseCount = Array.isArray(JSON.parse(course.exercices_json || '[]')) ? JSON.parse(course.exercices_json || '[]').length : 0; } catch (_) {}
+      return '<article style="border:1px solid rgba(255,255,255,.78);border-radius:20px;padding:22px;background:rgba(255,255,255,.78);box-shadow:0 12px 30px rgba(9,30,66,.07);backdrop-filter:blur(14px)">' +
         '<p style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1d5bff">' + subject + ' · ' + level + '</p>' +
         '<h3 style="margin-top:10px;font-size:18px;font-weight:800;color:#091e42">' + title + '</h3>' +
         '<p style="margin-top:8px;font-size:13px;line-height:1.7;color:#64748b">' + description + '</p>' +
-        (fileUrl ? '<a href="' + escapeHtml(fileUrl) + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:16px;color:#1d5bff;font-weight:800;font-size:13px">Ouvrir le support pédagogique ↗</a>' : '') +
+        (content ? '<details style="margin-top:14px"><summary style="cursor:pointer;font-size:13px;font-weight:800;color:#1d5bff">Consulter le contenu du cours</summary><div style="margin-top:10px;white-space:pre-wrap;font-size:13px;line-height:1.8;color:#334155">' + content + '</div></details>' : '') +
+        '<p style="margin-top:12px;font-size:11px;color:#64748b">' + exerciseCount + ' exercice(s) associé(s)</p>' +
+        (fileUrl ? '<a href="' + escapeHtml(fileUrl) + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:14px;color:#1d5bff;font-weight:800;font-size:13px">Ouvrir le support pédagogique ↗</a>' : '') +
         '</article>';
     }).join('');
     section.innerHTML = '<div class="wrap" style="width:min(1160px,calc(100% - 32px));margin-inline:auto">' +
