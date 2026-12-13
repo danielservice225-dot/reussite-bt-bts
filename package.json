@@ -6,9 +6,11 @@
   "engines": {
     "node": ">=20"
   },
-  "dependencies": {},
+  "dependencies": {
+    "hash-wasm": "^4.12.0"
+  },
   "scripts": {
-    "check": "node --check assets/js/database.js && node --check assets/js/auth.js && node --check assets/js/session.js && node --check assets/js/modern-navigation.js && node --check src/index.js && node --check 'functions/api/[[path]].js'",
+    "check": "node --check assets/js/database.js && node --check assets/js/auth.js && node --check assets/js/session.js && node --check assets/js/modern-navigation.js && node --check assets/js/quiz-engine.js && node --check assets/js/progression-api.js && node --check assets/js/catalogue-api.js && node --check assets/js/teacher-console.js && node --check src/index.js && node --check 'functions/api/[[path]].js' && node --test tests/*.test.js",
     "test": "npm run check"
   },
   "devDependencies": {

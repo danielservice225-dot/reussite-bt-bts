@@ -13,6 +13,11 @@
     }
   }
 
+  function csrfToken() {
+    const item = document.cookie.split(';').map(x => x.trim()).find(x => x.startsWith('reussite_csrf='));
+    return item ? decodeURIComponent(item.slice('reussite_csrf='.length)) : '';
+  }
+
   fetch('/api/auth/me', { credentials: 'same-origin', cache: 'no-store' })
     .then(response => response.ok ? response.json() : null)
     .then(data => {
@@ -30,7 +35,7 @@
             const response = await fetch('/api/auth/logout', {
               method: 'POST',
               credentials: 'same-origin',
-              headers: { 'Content-Type': 'application/json' },
+              headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-Token': csrfToken() },
               body: '{}'
             });
             if (!response.ok) throw new Error('La déconnexion a échoué.');

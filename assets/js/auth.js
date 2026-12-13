@@ -15,7 +15,7 @@
     const response = await fetch('/api/auth/' + path, {
       method: body ? 'POST' : 'GET',
       credentials: 'same-origin',
-      headers: body ? { 'Content-Type': 'application/json' } : {},
+      headers: body ? { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' } : {},
       body: body ? JSON.stringify(body) : undefined
     });
     const data = await response.json().catch(() => ({}));
@@ -64,6 +64,7 @@
         nom_complet: $('fullName').value,
         email: $('registerEmail').value,
         filiere: $('filiere').value,
+        niveau: $('niveau').value,
         password: $('registerPassword').value
       });
       location.href = 'progression.html';
