@@ -1,9 +1,13 @@
 name = "reussite-bt-bts"
+main = "src/index.js"
 compatibility_date = "2026-12-13"
-pages_build_output_dir = "."
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
 
 [[d1_databases]]
 binding = "DB"
 database_name = "reussite-bt-bts-db"
 database_id = "c1b6b9a7-3bfb-44be-810f-6bf4c8a4da8c"
-migrations_dir = "migrations"
