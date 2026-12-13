@@ -1,8 +1,6 @@
 -- Réussite BT-BTS — Cloudflare D1 initial schema
 -- Apply with: npx wrangler d1 migrations apply reussite-bt-bts-db --remote
 
-PRAGMA foreign_keys = ON;
-
 CREATE TABLE IF NOT EXISTS utilisateurs (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   nom_complet TEXT NOT NULL,
@@ -58,6 +56,16 @@ CREATE TABLE IF NOT EXISTS scores_quiz (
   quiz_date TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (eleve_id) REFERENCES utilisateurs(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS resultats (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  utilisateur_id INTEGER NOT NULL,
+  quiz_id INTEGER NOT NULL,
+  score REAL NOT NULL CHECK (score BETWEEN 0 AND 20),
+  date_passage TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id) ON DELETE CASCADE,
+  FOREIGN KEY (quiz_id) REFERENCES quiz(id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS progression (
