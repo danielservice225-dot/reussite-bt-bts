@@ -77,7 +77,14 @@ async function readJson(request) {
   if (length > 12000) throw new Error('Requête trop volumineuse.');
   return request.json();
 }
-async function deviceHash(request) {
+async async function currentSession(request, env) {
+  if (!env.AUTH_SECRET || env.AUTH_SECRET.length < 32) return null;
+  const token = cookieValue(request, COOKIE);
+  const session = await verify(token, env.AUTH_SECRET);
+  return session && Number.isInteger(Number(session.sub)) ? { id: Number(session.sub) } : null;
+}
+
+function deviceHash(request) {
   const key = request.headers.get('X-Device-Key') || '';
   if (!uuidPattern.test(key)) return null;
   const digest = await crypto.subtle.digest('SHA-256', enc.encode(key));
@@ -112,6 +119,7 @@ export async function onRequest({ request, env }) {
     if (request.method === 'POST' && path === '/api/quiz-results/sync') {
       const hash = await deviceHash(request);
       if (!hash) return response({ error: 'Identifiant de synchronisation invalide.' }, 400);
+      const session = await currentSession(request, env);
       const body = await readJson(request);
       if (!body || !Array.isArray(body.results) || body.results.length > 200) return response({ error: 'Format de résultats invalide.' }, 400);
       let saved = 0;
@@ -119,7 +127,7 @@ export async function onRequest({ request, env }) {
         const score = Number(item && item.score);
         if (!item || !uuidPattern.test(String(item.id || '')) || !subjects.has(item.subject) || !Number.isInteger(score) || score < 0 || score > 20) continue;
         const date = parseDate(item.date);
-        const inserted = await sql`INSERT INTO public.scores_quiz (eleve_id, matiere, score, total, result_uid, device_key_hash, quiz_date, created_at) VALUES (NULL, ${item.subject}, ${score}, 20, ${item.id}::uuid, ${hash}, ${date}::timestamp, ${date}::timestamp) ON CONFLICT (result_uid) DO NOTHING RETURNING result_uid`;
+        const inserted = await sql`INSERT INTO public.scores_quiz (eleve_id, matiere, score, total, result_uid, device_key_hash, quiz_date, created_at) VALUES (${session ? session.id : null}, ${item.subject}, ${score}, 20, ${item.id}::uuid, ${hash}, ${date}::timestamp, ${date}::timestamp) ON CONFLICT (result_uid) DO UPDATE SET eleve_id = COALESCE(public.scores_quiz.eleve_id, EXCLUDED.eleve_id) RETURNING result_uid`;
         saved += inserted.length;
       }
       return response({ ok: true, saved, received: body.results.length });
@@ -128,7 +136,9 @@ export async function onRequest({ request, env }) {
     if (request.method === 'GET' && path === '/api/quiz-results') {
       const hash = await deviceHash(request);
       if (!hash) return response({ error: 'Identifiant de synchronisation invalide.' }, 400);
-      const results = await sql`SELECT result_uid::text AS id, matiere AS subject, score, total, COALESCE(quiz_date, created_at) AS date FROM public.scores_quiz WHERE device_key_hash = ${hash} ORDER BY COALESCE(quiz_date, created_at) DESC LIMIT 500`;
+      const session = await currentSession(request, env);
+      const accountId = session ? session.id : -1;
+      const results = await sql`SELECT result_uid::text AS id, matiere AS subject, score, total, COALESCE(quiz_date, created_at) AS date FROM public.scores_quiz WHERE device_key_hash = ${hash} OR eleve_id = ${accountId} ORDER BY COALESCE(quiz_date, created_at) DESC LIMIT 500`;
       return response({ results });
     }
 
