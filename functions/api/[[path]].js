@@ -450,13 +450,14 @@ export async function onRequest({ request, env }) {
       const allowedTypes=new Set(['qcm_simple','qcm_multiple','vrai_faux','texte_libre','numerique']);
       if(title.length<3||title.length>180||!Number.isInteger(subjectId)||questionList.length<1||questionList.length>100)return json({error:'Informations du quiz ou liste de questions invalides.'},400);
       for(const item of questionList){
-        if(!item||String(item.enonce||'').trim().length<3||!allowedTypes.has(String(item.type||'qcm_simple')))return json({error:'Une question possède un énoncé ou un type invalide.'},400);
-        if(['qcm_simple','vrai_faux','qcm_multiple'].includes(item.type)){
+        const type=String(item?.type||'qcm_simple');
+        if(!item||String(item.enonce||'').trim().length<3||!allowedTypes.has(type))return json({error:'Une question possède un énoncé ou un type invalide.'},400);
+        if(['qcm_simple','vrai_faux','qcm_multiple'].includes(type)){
           const answers=Array.isArray(item.reponses)?item.reponses:[];
           const correct=answers.filter(a=>a&&a.est_correcte===true).length;
-          if(answers.length<2||correct<1||(item.type!=='qcm_multiple'&&correct!==1))return json({error:'Chaque QCM doit proposer au moins deux réponses et un nombre de bonnes réponses cohérent.'},400);
+          if(answers.length<2||answers.some(a=>!String(a?.texte||'').trim())||correct<1||(type!=='qcm_multiple'&&correct!==1))return json({error:'Chaque QCM doit proposer au moins deux réponses valides et un nombre de bonnes réponses cohérent.'},400);
         }
-        if(['texte_libre','numerique'].includes(item.type)&&item.reponse_attendue==null)return json({error:'Une réponse attendue est obligatoire pour les questions ouvertes.'},400);
+        if(['texte_libre','numerique'].includes(type)&&item.reponse_attendue==null)return json({error:'Une réponse attendue est obligatoire pour les questions ouvertes.'},400);
       }
       const created=await env.DB.prepare('INSERT INTO quiz (matiere_id,titre,description,duree_secondes,publie,auteur_id,niveau,updated_at) VALUES (?,?,?,?,?,?,?,CURRENT_TIMESTAMP)').bind(subjectId,title,String(body.description||'').slice(0,2000),Math.max(0,Math.min(86400,Number(body.duree_secondes)||0)),body.publie===true?1:0,user.id,String(body.niveau||'BT-BTS')).run();
       const quizId=Number(created.meta.last_row_id);
