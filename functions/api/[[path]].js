@@ -362,7 +362,7 @@ export async function onRequest({ request, env }) {
       if (!session) return json({ error: 'Authentification requise.' }, 401);
       const summary = await env.DB.prepare('SELECT COUNT(*) AS quiz_completes, COALESCE(AVG(score),0) AS moyenne, COALESCE(MAX(score),0) AS meilleur_score, SUM(CASE WHEN score>=12 THEN 1 ELSE 0 END) AS reussites FROM resultats WHERE utilisateur_id=?').bind(session.id).first();
       const subjects = await env.DB.prepare('SELECT m.id,m.nom,COUNT(r.id) AS quiz_completes,COALESCE(AVG(r.score),0) AS moyenne,SUM(CASE WHEN r.score>=12 THEN 1 ELSE 0 END) AS reussites FROM matieres m LEFT JOIN quiz q ON q.matiere_id=m.id LEFT JOIN resultats r ON r.quiz_id=q.id AND r.utilisateur_id=? GROUP BY m.id,m.nom ORDER BY m.nom').bind(session.id).all();
-      const recent = await env.DB.prepare('SELECT r.id,q.titre AS quiz,m.nom AS matiere,r.score,r.date_passage FROM resultats r JOIN quiz q ON q.id=r.quiz_id JOIN matieres m ON m.id=q.matiere_id WHERE r.utilisateur_id=? ORDER BY r.date_passage DESC LIMIT 10').bind(session.id).all();
+      const recent = await env.DB.prepare('SELECT r.id,q.titre AS quiz,m.nom AS matiere,r.score,r.date_passage FROM resultats r JOIN quiz q ON q.id=r.quiz_id JOIN matieres m ON m.id=q.matiere_id WHERE r.utilisateur_id=? ORDER BY r.date_passage DESC LIMIT 20').bind(session.id).all();
       const user = await env.DB.prepare('SELECT nom_complet,filiere,niveau FROM utilisateurs WHERE id=?').bind(session.id).first();
       return json({ utilisateur:user, resume:summary, matieres:subjects.results || [], activites:recent.results || [] });
     }
