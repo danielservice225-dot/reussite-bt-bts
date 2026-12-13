@@ -15,7 +15,7 @@
     const response = await fetch('/api/auth/' + path, {
       method: body ? 'POST' : 'GET',
       credentials: 'same-origin',
-      headers: body ? { 'Content-Type': 'application/json' } : {},
+      headers: body ? { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' } : {},
       body: body ? JSON.stringify(body) : undefined
     });
     const data = await response.json().catch(() => ({}));
