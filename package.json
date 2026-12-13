@@ -1,0 +1,14 @@
+{
+  "name": "reussite-bt-bts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "@neon/functions": "^0.8.0",
+    "pg": "^8.16.3"
+  }
+}
